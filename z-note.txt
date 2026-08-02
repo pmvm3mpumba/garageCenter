@@ -1,0 +1,2 @@
+php artisan make:seeder NomDuSeeder
+php artisan migrate:fresh --seed

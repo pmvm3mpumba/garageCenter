@@ -109,7 +109,6 @@ CREATE TABLE subscription_invoices (
 
     CONSTRAINT fk_subscription_invoice_garage
         FOREIGN KEY (garage_id) REFERENCES garages(id) ON DELETE CASCADE
-
 );
 
 -- ============================================================
@@ -663,7 +662,6 @@ CREATE TABLE intervention_details (
 ALTER TABLE stock_movements ADD CONSTRAINT fk_stock_intervention
     FOREIGN KEY (intervention_id) REFERENCES interventions(id);
 
-
 -- ============================================================
 -- MODULE 8 : GARANTIES & RECLAMATIONS
 -- ============================================================
@@ -787,8 +785,7 @@ CREATE TABLE factures (
     date_emission             TIMESTAMP DEFAULT now(),
     numero_recu     VARCHAR(50) UNIQUE NOT NULL,
     date_emission   TIMESTAMP DEFAULT now()
-    -- les colonnes numero_recu et date_emission serons modifie quand le client aura payer
-    
+    -- les colonnes numero_recu et date_emission serons modifie quand le client aura payer    
 );
 
 CREATE TABLE facture_details (
