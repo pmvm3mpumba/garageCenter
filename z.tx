@@ -1,0 +1,32 @@
+Il s'agit d'une partie de mon cahier de charge et d'une partie de la bd concerne.
+
+En fait je suis en train defaire un systeme saas de gestion des garage. en annalysant mon doc je pense que vous avez deja compris.
+
+
+
+EN fait je vais que nous fassion la partie site.
+
+Sur le site, le client visitant le site, vois toute les garage abonne(avec les info correspondant, et on ajoutera la photo de couverture du garage). le visiteur vera egalement les services offerte par chaque garage inscrit. AU cas ou le garage n est pas en ordre avec le payement, on ne l'affichera pas sur le site, de meme il y aura des resctriction au noveau de son compte.
+
+
+
+Donc sur le site on lui affichera ces information.
+
+Le site permettra egalement au visiteur de creer un compte, ou de creer un garage : si le visteur n'apas de compte, on lui exigera de creer un compte avant de creer un garage. ou bien il peut faire tout cela a la fois, step by step : si il veut juste le compte client, il restera a cette etape, s'il veut continuer au garage, il passera a cette etape egalement).
+
+
+
+Sur le site on affichera le plan de payement egalement, et le visteur devra choisir celle qui le correspond le mieux,(le systeme ne permet que l'abonnement mensuelle pour le moment). Selons le plan choisi,  il aura l'inscription correspondant.
+
+
+
+Le leading page dois egalement montre les informations importante du systeme(le nom du systeme eant garageCenter).
+
+
+
+Le reste du travaille, ou d'information vous pouvez ameliorer, ou rectifier. mais en general la logique est la.
+
+
+
+Mais comme j'utiliser le template, je vais que vous confirmiez d'abord si vous m'avez bien compris ou pas. Une fois confirme je vous passere quelque 3 pages juste pour vous donner l'idee du template que j'ai et de comment vous pouver l'adapte a mon context.
+
