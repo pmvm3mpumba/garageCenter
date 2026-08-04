@@ -132,7 +132,7 @@
   <div class="container">
     <a class="navbar-brand fw-bold fs-4" href="#">Garage<span class="text-primary">Center</span></a>
     <div class="ms-auto d-flex align-items-center order-lg-3">
-      <a href="inscription.html?intent=garage" class="btn btn-primary">Inscrire mon garage</a>
+      <a href="/garage/inscription?intent=garage" class="btn btn-primary">Inscrire mon garage</a>
     </div>
     <button class="navbar-toggler ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#nav1">
       <span class="navbar-toggler-icon"></span>
