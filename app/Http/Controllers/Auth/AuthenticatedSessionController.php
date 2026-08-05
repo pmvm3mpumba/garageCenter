@@ -79,8 +79,8 @@ class AuthenticatedSessionController extends Controller
             session([
                 'user_role' => 'GARAGE_ADMIN',
                 'active_garage_id' => $garageUser->garage_id,
-            ]);
-
+            ]);   
+ 
             return redirect()->intended(route('garage.dashboard'));
         }
 
