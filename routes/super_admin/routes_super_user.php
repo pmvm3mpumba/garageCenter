@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminSpace\InvoiceController;
 
 
-Route::prefix('root')->group(function () {
+Route::prefix('admin')->group(function () {
 
     Route::get('/invoices', [InvoiceController::class, 'index'])
         ->name('billing.invoices.index');
