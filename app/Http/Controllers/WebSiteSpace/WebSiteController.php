@@ -36,17 +36,15 @@ class WebSiteController extends Controller
         return view('website.index', compact('garages', 'stats', 'plans'));
     }
 
-    /**
-     * Fiche détaillée d'un garage.
-     */
     public function show(Garage $garage): View
     {
-        // Interdit d'afficher la fiche d'un garage non activé par la plateforme
         if (! $garage->estActif()) {
             abort(404, 'Garage non disponible.');
         }
 
-        $garage->load(['services', 'users']);
+        // Charger les relations nécessaires et compter les enregistrements
+        $garage->load(['services', 'pieces']);
+        $garage->loadCount(['services', 'pieces']);
 
         return view('website.garage_details', compact('garage'));
     }

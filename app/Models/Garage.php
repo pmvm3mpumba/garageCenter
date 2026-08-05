@@ -147,7 +147,7 @@ class Garage extends Model
      */
     public function estActif(): bool
     {
-        return $this->statut === 'ACTIVE';
+        return $this->statut === 'ACTIF';
     }
 
     /**

@@ -1,85 +1,158 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>AutoPro Bujumbura — Fiche garage | GarageCenter</title>
-
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
-
-<style>
-  /* ===== Recoloration : tout passe par la variable --bs-primary de Bootstrap ===== */
-  :root{
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ $garage->nom }} | GarageCenter</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <style>
+  /* ==========================================================================
+    VARIABLES & DESIGN SYSTEM (Compatible avec votre Header)
+   ========================================================================== */
+  :root {
     --bs-primary: #C2410C;
-    --bs-primary-rgb: 194,65,12;
-    --spacer-6: 4rem;
-    --spacer-7: 5.5rem;
-    --spacer-8: 7rem;
-  }
-  .text-primary{ color: var(--bs-primary) !important; }
-  .link-primary{ color: var(--bs-primary) !important; }
-  .border-primary{ border-color: var(--bs-primary) !important; }
-  .bg-primary{ background-color: var(--bs-primary) !important; }
-  .bg-primary-subtle{ background-color: #FBE7DA !important; }
-  .text-primary-emphasis{ color: #7C2D12 !important; }
-  .btn-primary{
-    --bs-btn-bg: var(--bs-primary);
-    --bs-btn-border-color: var(--bs-primary);
-    --bs-btn-hover-bg: #9A3412;
-    --bs-btn-hover-border-color: #9A3412;
-    --bs-btn-active-bg: #7C2D12;
-    --bs-btn-active-border-color: #7C2D12;
-    --bs-btn-disabled-bg: var(--bs-primary);
-    --bs-btn-disabled-border-color: var(--bs-primary);
-    --bs-btn-focus-shadow-rgb: 194,65,12;
-  }
-  .btn-outline-primary{
-    --bs-btn-color: var(--bs-primary);
-    --bs-btn-border-color: var(--bs-primary);
-    --bs-btn-hover-bg: var(--bs-primary);
-    --bs-btn-hover-border-color: var(--bs-primary);
-    --bs-btn-active-bg: var(--bs-primary);
-    --bs-btn-active-border-color: var(--bs-primary);
-    --bs-btn-focus-shadow-rgb: 194,65,12;
-  }
-  .nav-pills .nav-link.active{ background-color: var(--bs-primary); }
-  .nav-pills .nav-link{ color:#44403C; }
-  .icon-link.link-primary:hover{ color:#9A3412 !important; }
-
-  /* ===== Échelle d'espacement 6/7/8 ===== */
-  .py-6{ padding-top:var(--spacer-6) !important; padding-bottom:var(--spacer-6) !important; }
-  .py-7{ padding-top:var(--spacer-7) !important; padding-bottom:var(--spacer-7) !important; }
-  .py-8{ padding-top:var(--spacer-8) !important; padding-bottom:var(--spacer-8) !important; }
-  .mb-6{ margin-bottom:var(--spacer-6) !important; }
-  .mt-n6{ margin-top:calc(var(--spacer-6) * -1) !important; }
-  .mt-n7{ margin-top:calc(var(--spacer-7) * -1) !important; }
-  @media (min-width: 992px){
-    .py-lg-6{ padding-top:var(--spacer-6) !important; padding-bottom:var(--spacer-6) !important; }
-    .py-lg-8{ padding-top:var(--spacer-8) !important; padding-bottom:var(--spacer-8) !important; }
-    .mt-lg-n7{ margin-top:calc(var(--spacer-7) * -1) !important; }
+    --bs-primary-rgb: 194, 65, 12;
+    --bs-primary-hover: #9A3412;
+    --bs-primary-subtle: #FFEDD5;
+    --bs-primary-border-subtle: #FED7AA;
   }
 
-  /* Structure page garage */
-  .cover-banner{ height:280px; background-size:cover; background-position:center; position:relative; }
-  .cover-banner::after{
-    content:""; position:absolute; inset:0;
-    background:linear-gradient(180deg, rgba(0,0,0,.15) 0%, rgba(0,0,0,.55) 100%);
+  /* Surcharge des composants boutons Bootstrap */
+  .btn-primary {
+    background-color: var(--bs-primary) !important;
+    border-color: var(--bs-primary) !important;
+    color: #FFFFFF !important;
   }
-  .garage-logo{
-    width:110px; height:110px; object-fit:cover; border-radius:1rem;
-    border:6px solid #fff; background:#fff;
+
+  .btn-primary:hover,
+  .btn-primary:focus,
+  .btn-primary:active {
+    background-color: var(--bs-primary-hover) !important;
+    border-color: var(--bs-primary-hover) !important;
   }
-  .sticky-subnav{ position:sticky; top:0; z-index:1020; background:#fff; }
-  .svc-icon-lg{ width:56px; height:56px; border-radius:.9rem; display:flex; align-items:center; justify-content:center; font-size:1.4rem; flex-shrink:0; }
-  .card-hover{ transition:transform .15s ease, box-shadow .15s ease; }
-  .card-hover:hover{ transform:translateY(-4px); box-shadow:0 .75rem 1.5rem rgba(0,0,0,.1); }
-  .table-pieces thead th{ font-size:.8rem; text-transform:uppercase; letter-spacing:.03em; color:#78716C; border-bottom-width:1px; }
-  .mini-cover{ height:130px; background-size:cover; background-position:center; }
-  .avatar-md{ width:52px; height:52px; object-fit:cover; }
-</style>
+
+  .btn-outline-primary {
+    color: var(--bs-primary) !important;
+    border-color: var(--bs-primary) !important;
+  }
+
+  .btn-outline-primary:hover {
+    background-color: var(--bs-primary) !important;
+    color: #FFFFFF !important;
+  }
+
+  /* Couleurs de texte et fonds utilitaires */
+  .text-primary {
+    color: var(--bs-primary) !important;
+  }
+
+  .bg-primary-subtle {
+    background-color: var(--bs-primary-subtle) !important;
+  }
+
+  .text-primary-emphasis {
+    color: #9A3412 !important;
+  }
+
+  /* ==========================================================================
+    COMPOSANTS DE LA FICHE GARAGE
+    ========================================================================== */
+
+  /* Bannière de couverture */
+  .cover-banner {
+    height: 280px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 0.75rem;
+    position: relative;
+  }
+
+  /* Logo du garage superposé */
+  .garage-logo {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 0.75rem;
+    border: 4px solid #FFFFFF;
+  }
+
+  /* Retrait négatif pour la carte d'en-tête superposée */
+  .mt-n5 {
+    margin-top: -3rem !important;
+  }
+
+  /* Icônes de services */
+  .svc-icon-lg {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.5rem;
+    font-size: 1.35rem;
+    flex-shrink: 0;
+  }
+
+  /* Navigation collante (Sticky Subnav) */
+  .sticky-subnav {
+    position: sticky;
+    top: 0;
+    background-color: #FFFFFF;
+    z-index: 1020;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+  }
+
+  .sticky-subnav .nav-link {
+    color: #4B5563;
+    font-weight: 500;
+    transition: all 0.2s ease-in-out;
+  }
+
+  .sticky-subnav .nav-link.active,
+  .sticky-subnav .nav-link:hover {
+    background-color: var(--bs-primary-subtle);
+    color: var(--bs-primary);
+  }
+
+  /* Effets de survol sur les cartes */
+  .card-hover {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.08) !important;
+  }
+
+  /* Bordures en pointillés */
+  .border-dashed {
+    border: 2px dashed #D1D5DB !important;
+  }
+
+  /* Table des pièces */
+  .table-pieces th {
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    color: #6B7280;
+  }
+
+  /* Espacements personnalisés */
+  .py-6 {
+    padding-top: 4rem !important;
+    padding-bottom: 4rem !important;
+  }
+
+  @media (min-width: 992px) {
+    .py-lg-8 {
+      padding-top: 6rem !important;
+      padding-bottom: 6rem !important;
+    }
+  }
+  </style>
 </head>
-
 <body class="bg-white">
 
 <!-- UTILITY TOP BAR -->
@@ -99,14 +172,23 @@
     </div>
     <div class="col-auto">
       <div class="d-flex align-items-center gap-4">
-        <a href="#" class="d-flex align-items-center gap-2 text-decoration-none text-body">
-          <i class="bi bi-person"></i>
-          <span class="small fw-medium">Créer un compte</span>
-        </a>
-        <a href="#" class="d-flex align-items-center gap-2 text-decoration-none text-body">
-          <i class="bi bi-box-arrow-in-right"></i>
-          <span class="small fw-medium">Connexion</span>
-        </a>
+        @guest
+          <a href="{{ route('garage.inscription') }}" class="d-flex align-items-center gap-2 text-decoration-none text-body">
+            <i class="bi bi-person"></i>
+            <span class="small fw-medium">Créer un compte</span>
+          </a>
+          <a href="{{ route('garage.login') }}" class="d-flex align-items-center gap-2 text-decoration-none text-body">
+            <i class="bi bi-box-arrow-in-right"></i>
+            <span class="small fw-medium">Connexion</span>
+          </a>
+        @endguest
+
+        @auth
+          <a href="{{ route('dashboard') }}" class="d-flex align-items-center gap-2 text-decoration-none text-primary fw-bold">
+            <i class="bi bi-speedometer2"></i>
+            <span class="small">Mon Espace ({{ auth()->user()->prenom }})</span>
+          </a>
+        @endauth
       </div>
     </div>
   </div>
@@ -115,20 +197,20 @@
 <!-- NAVBAR -->
 <nav class="navbar navbar-expand-lg bg-white py-3">
   <div class="container">
-    <a class="navbar-brand fw-bold fs-4" href="index.html">Garage<span class="text-primary">Center</span></a>
+    <a class="navbar-brand fw-bold fs-4" href="{{ route('garage.index') }}">Garage<span class="text-primary">Center</span></a>
     <div class="ms-auto d-flex align-items-center order-lg-3">
-      <a href="index.html#tarifs" class="btn btn-primary">Inscrire mon garage</a>
+      <a href="{{ route('garage.inscription', ['intent' => 'garage']) }}" class="btn btn-primary">Inscrire mon garage</a>
     </div>
     <button class="navbar-toggler ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#nav1">
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="nav1">
       <ul class="navbar-nav mt-3 mt-lg-0 mx-lg-auto">
-        <li class="nav-item"><a class="nav-link active" href="index.html#garages">Garages</a></li>
-        <li class="nav-item"><a class="nav-link" href="index.html#services">Services</a></li>
-        <li class="nav-item"><a class="nav-link" href="index.html#tarifs">Tarifs</a></li>
-        <li class="nav-item"><a class="nav-link" href="index.html#guides">Guides</a></li>
-        <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
+        <li class="nav-item"><a class="nav-link active" href="{{ route('garage.index') }}#garages">Garages</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ route('garage.index') }}#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ route('garage.index') }}#tarifs">Tarifs</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ route('garage.index') }}#guides">Guides</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ route('garage.index') }}#contact">Contact</a></li>
       </ul>
     </div>
   </div>
@@ -138,49 +220,62 @@
 <div class="container py-3">
   <nav aria-label="breadcrumb">
     <ol class="breadcrumb mb-0 small">
-      <li class="breadcrumb-item"><a href="index.html" class="link-primary text-decoration-none">Accueil</a></li>
-      <li class="breadcrumb-item"><a href="index.html#garages" class="link-primary text-decoration-none">Garages</a></li>
-      <li class="breadcrumb-item active text-muted" aria-current="page">AutoPro Bujumbura</li>
+      <li class="breadcrumb-item"><a href="{{ route('garage.index') }}" class="link-primary text-decoration-none">Accueil</a></li>
+      <li class="breadcrumb-item"><a href="{{ route('garage.index') }}#garages" class="link-primary text-decoration-none">Garages</a></li>
+      <li class="breadcrumb-item active text-muted" aria-current="page">{{ $garage->nom }}</li>
     </ol>
   </nav>
 </div>
 
 <!-- COVER -->
-<div class="cover-banner" style="background-image:url('https://images.unsplash.com/photo-1723099971299-3789db53604c?q=80&w=1600&auto=format&fit=crop');">
-  <div class="container h-100 d-flex align-items-end pb-3 position-relative">
-    <span class="badge bg-success position-absolute top-0 end-0 m-3"><i class="bi bi-check-circle-fill me-1"></i>Statut : Actif</span>
+<div class="container">
+  <div class="cover-banner position-relative" style="background-image:url('{{ $garage->imageCouvertureUrl() }}');">
+    <div class="container h-100 d-flex align-items-end pb-3 position-relative">
+      @if($garage->estActif())
+        <span class="badge bg-success position-absolute top-0 end-0 m-3"><i class="bi bi-check-circle-fill me-1"></i>Statut : Actif</span>
+      @else
+        <span class="badge bg-warning text-dark position-absolute top-0 end-0 m-3"><i class="bi bi-clock me-1"></i>Statut : En attente</span>
+      @endif
+    </div>
   </div>
 </div>
 
 <!-- FICHE GARAGE (carte superposée) -->
 <div class="container">
-  <div class="bg-white shadow rounded-3 mt-n7 border position-relative p-4 p-lg-5">
+  <div class="bg-white shadow rounded-3 mt-n5 border position-relative p-4 p-lg-5">
     <div class="row gy-4 align-items-center">
       <div class="col-lg-auto text-center text-lg-start">
-        <img src="https://images.unsplash.com/photo-1723099971299-3789db53604c?q=80&w=300&auto=format&fit=crop" class="garage-logo shadow-sm" alt="Logo AutoPro Bujumbura">
+        <img src="{{ $garage->imageCouvertureUrl() }}" class="garage-logo shadow-sm" alt="Logo {{ $garage->nom }}">
       </div>
       <div class="col-lg">
         <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
-          <h1 class="h2 fw-bold mb-0">AutoPro Bujumbura</h1>
+          <h1 class="h2 fw-bold mb-0">{{ $garage->nom }}</h1>
           <span class="badge bg-primary-subtle text-primary-emphasis"><i class="bi bi-patch-check-fill me-1"></i>Garage vérifié</span>
         </div>
         <div class="d-flex flex-wrap gap-3 text-muted small mb-2">
-          <span><i class="bi bi-geo-alt me-1"></i>Avenue de la Mission, Rohero, Bujumbura</span>
-          <span><i class="bi bi-telephone me-1"></i>+257 79 000 000</span>
-          <span><i class="bi bi-envelope me-1"></i>autopro.bujumbura@garagecenter.bi</span>
+          <span><i class="bi bi-geo-alt me-1"></i>{{ $garage->adresse ?? 'Adresse non spécifiée' }}</span>
+          <span><i class="bi bi-telephone me-1"></i>{{ $garage->telephone ?? 'Non renseigné' }}</span>
+          <span><i class="bi bi-envelope me-1"></i>{{ $garage->email }}</span>
         </div>
         <div class="d-flex align-items-center gap-2">
           <span class="text-warning"><i class="bi bi-star-fill"></i></span>
           <span class="fw-semibold">4.8</span>
-          <span class="text-muted small">(132 avis)</span>
-          <span class="text-muted small">· Responsable : Jean-Claude Ndayishimiye</span>
+          <span class="text-muted small">({{ $garage->reviews_count ?? 0 }} avis)</span>
+          <span class="text-muted small">· Responsable : {{ $garage->responsable ?? 'Direction' }}</span>
         </div>
       </div>
       <div class="col-lg-auto">
         <div class="d-flex flex-wrap gap-2">
-          <a href="tel:+25779000000" class="btn btn-outline-secondary"><i class="bi bi-telephone me-1"></i>Appeler</a>
-          <a href="#" class="btn btn-outline-secondary"><i class="bi bi-signpost-2 me-1"></i>Itinéraire</a>
-          <a href="#" class="btn btn-primary"><i class="bi bi-calendar-check me-1"></i>Prendre rendez-vous</a>
+          @if($garage->telephone)
+            <a href="tel:{{ $garage->telephone }}" class="btn btn-outline-secondary"><i class="bi bi-telephone me-1"></i>Appeler</a>
+          @endif
+          <a href="#contact" class="btn btn-outline-secondary"><i class="bi bi-signpost-2 me-1"></i>Itinéraire</a>
+          
+          @auth
+            <a href="{{ route('client.rdv.create', ['garage' => $garage->id]) }}" class="btn btn-primary"><i class="bi bi-calendar-check me-1"></i>Prendre rendez-vous</a>
+          @else
+            <a href="{{ route('garage.login') }}" class="btn btn-primary"><i class="bi bi-calendar-check me-1"></i>Connectez-vous pour RDV</a>
+          @endauth
         </div>
       </div>
     </div>
@@ -203,11 +298,11 @@
 <div class="container">
   <div class="row justify-content-around py-4 gy-3 text-center border-bottom">
     <div class="col-6 col-lg-3">
-      <div class="h4 mb-0 fw-bold text-primary">5</div>
+      <div class="h4 mb-0 fw-bold text-primary">{{ $garage->services_count ?? $garage->services->count() }}</div>
       <span class="text-muted small">Services proposés</span>
     </div>
     <div class="col-6 col-lg-3">
-      <div class="h4 mb-0 fw-bold text-primary">6</div>
+      <div class="h4 mb-0 fw-bold text-primary">{{ $garage->pieces_count ?? $garage->pieces->count() }}</div>
       <span class="text-muted small">Références de pièces</span>
     </div>
     <div class="col-6 col-lg-3">
@@ -215,7 +310,7 @@
       <span class="text-muted small">Note moyenne</span>
     </div>
     <div class="col-6 col-lg-3">
-      <div class="h4 mb-0 fw-bold text-primary">2024</div>
+      <div class="h4 mb-0 fw-bold text-primary">{{ $garage->created_at->format('Y') }}</div>
       <span class="text-muted small">Garage actif depuis</span>
     </div>
   </div>
@@ -226,41 +321,45 @@
   <div class="container">
     <div class="row gy-5">
       <div class="col-lg-7">
-        <span class="fw-semibold text-primary">Présentation</span>
-        <h2 class="h1 mt-2 mb-3">À propos d'AutoPro Bujumbura</h2>
-        <p class="text-muted">Atelier polyvalent spécialisé en mécanique générale et diagnostic électronique, AutoPro Bujumbura accompagne particuliers et professionnels depuis son atelier de Rohero. L'équipe met un point d'honneur à fournir un diagnostic précis avant toute intervention et à utiliser des pièces de qualité, avec ou sans garantie selon la référence choisie.</p>
-        <p class="text-muted mb-0">Le garage dispose d'un pont élévateur, d'une valise de diagnostic multimarques et d'un espace d'attente climatisé pour les clients.</p>
+        <span class="fw-semibold text-primary d-block mb-1">Présentation</span>
+        <h2 class="h1 mt-2 mb-3">À propos de {{ $garage->nom }}</h2>
+        <p class="text-muted">
+          {{ $garage->informations_complementaires ?? 'Atelier mécanique et diagnostic automobile professionnel. Nous mettons notre expertise au service de votre véhicule pour garantir votre sécurité et des prestations de qualité.' }}
+        </p>
       </div>
       <div class="col-lg-5">
         <div class="card border-0 bg-light h-100">
           <div class="card-body p-4">
             <h3 class="h6 text-uppercase text-muted mb-3">Informations pratiques</h3>
-            <ul class="list-unstyled d-flex flex-column gap-3 mb-0">
-              <li class="d-flex gap-3">
-                <i class="bi bi-geo-alt text-primary"></i>
-                <span class="small">Avenue de la Mission, Rohero, Bujumbura</span>
+            
+            <!-- LISTE EN MODE BLOCK (SANS FLEXBOX) -->
+            <ul class="list-unstyled mb-0">
+              <li class="mb-3">
+                <i class="bi bi-geo-alt text-primary me-2"></i>
+                <span class="small">{{ $garage->adresse ?? 'Non spécifiée' }}</span>
               </li>
-              <li class="d-flex gap-3">
-                <i class="bi bi-telephone text-primary"></i>
-                <span class="small">+257 79 000 000</span>
+              <li class="mb-3">
+                <i class="bi bi-telephone text-primary me-2"></i>
+                <span class="small">{{ $garage->telephone ?? 'Non renseigné' }}</span>
               </li>
-              <li class="d-flex gap-3">
-                <i class="bi bi-envelope text-primary"></i>
-                <span class="small">autopro.bujumbura@garagecenter.bi</span>
+              <li class="mb-3">
+                <i class="bi bi-envelope text-primary me-2"></i>
+                <span class="small">{{ $garage->email }}</span>
               </li>
-              <li class="d-flex gap-3">
-                <i class="bi bi-person text-primary"></i>
-                <span class="small">Responsable : Jean-Claude Ndayishimiye</span>
+              <li class="mb-3">
+                <i class="bi bi-person text-primary me-2"></i>
+                <span class="small">Responsable : {{ $garage->responsable ?? 'Non spécifié' }}</span>
               </li>
-              <li class="d-flex gap-3">
-                <i class="bi bi-clock text-primary"></i>
+              <li class="mb-3">
+                <i class="bi bi-clock text-primary me-2"></i>
                 <span class="small">Lun–Sam : 8h00–18h00</span>
               </li>
-              <li class="d-flex gap-3">
-                <i class="bi bi-patch-check text-primary"></i>
-                <span class="small">Statut : Actif — abonné depuis janvier 2024</span>
+              <li class="mb-0">
+                <i class="bi bi-patch-check text-primary me-2"></i>
+                <span class="small">Statut : {{ $garage->statut }} — membre depuis {{ $garage->created_at->translatedFormat('F Y') }}</span>
               </li>
             </ul>
+
           </div>
         </div>
       </div>
@@ -280,101 +379,36 @@
     </div>
 
     <div class="row g-4">
-
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 card-hover shadow-sm">
-          <div class="card-body">
-            <div class="d-flex align-items-start gap-3 mb-3">
-              <div class="svc-icon-lg bg-primary-subtle text-primary"><i class="bi bi-droplet-half"></i></div>
-              <div>
-                <h3 class="h6 mb-1">Vidange moteur</h3>
-                <span class="badge bg-success-subtle text-success-emphasis">Actif</span>
+      @forelse($garage->services as $service)
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 card-hover shadow-sm">
+            <div class="card-body">
+              <div class="d-flex align-items-start gap-3 mb-3">
+                <div class="svc-icon-lg bg-primary-subtle text-primary">
+                  <i class="bi bi-wrench-adjustable"></i>
+                </div>
+                <div>
+                  <h3 class="h6 mb-1">{{ $service->nom }}</h3>
+                  @if($service->est_actif ?? true)
+                    <span class="badge bg-success-subtle text-success-emphasis">Actif</span>
+                  @else
+                    <span class="badge bg-secondary-subtle text-secondary-emphasis">Inactif</span>
+                  @endif
+                </div>
               </div>
-            </div>
-            <p class="text-muted small mb-3">Vidange complète avec huile et filtre, contrôle des niveaux inclus.</p>
-            <div class="d-flex justify-content-between align-items-center pt-2 border-top">
-              <span class="small text-muted"><i class="bi bi-clock me-1"></i>45 min</span>
-              <span class="fw-bold text-primary">15 000 BIF</span>
+              <p class="text-muted small mb-3">{{ Str::limit($service->description ?? 'Service mécanique et entretien régulier.', 90) }}</p>
+              <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                <span class="small text-muted"><i class="bi bi-clock me-1"></i>{{ $service->duree_estimee ?? 45 }} min</span>
+                <span class="fw-bold text-primary">{{ number_format($service->prix_base, 0, ',', ' ') }} BIF</span>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 card-hover shadow-sm">
-          <div class="card-body">
-            <div class="d-flex align-items-start gap-3 mb-3">
-              <div class="svc-icon-lg bg-primary-subtle text-primary"><i class="bi bi-cpu"></i></div>
-              <div>
-                <h3 class="h6 mb-1">Diagnostic électronique</h3>
-                <span class="badge bg-success-subtle text-success-emphasis">Actif</span>
-              </div>
-            </div>
-            <p class="text-muted small mb-3">Lecture des codes défauts via valise multimarques et rapport détaillé.</p>
-            <div class="d-flex justify-content-between align-items-center pt-2 border-top">
-              <span class="small text-muted"><i class="bi bi-clock me-1"></i>30 min</span>
-              <span class="fw-bold text-primary">20 000 BIF</span>
-            </div>
-          </div>
+      @empty
+        <div class="col-12 text-center py-4">
+          <p class="text-muted mb-0">Aucun service répertorié pour le moment dans cet atelier.</p>
         </div>
-      </div>
-
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 card-hover shadow-sm">
-          <div class="card-body">
-            <div class="d-flex align-items-start gap-3 mb-3">
-              <div class="svc-icon-lg bg-primary-subtle text-primary"><i class="bi bi-snow2"></i></div>
-              <div>
-                <h3 class="h6 mb-1">Climatisation</h3>
-                <span class="badge bg-success-subtle text-success-emphasis">Actif</span>
-              </div>
-            </div>
-            <p class="text-muted small mb-3">Contrôle d'étanchéité, recharge de gaz et vérification du compresseur.</p>
-            <div class="d-flex justify-content-between align-items-center pt-2 border-top">
-              <span class="small text-muted"><i class="bi bi-clock me-1"></i>1h00</span>
-              <span class="fw-bold text-primary">25 000 BIF</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 card-hover shadow-sm">
-          <div class="card-body">
-            <div class="d-flex align-items-start gap-3 mb-3">
-              <div class="svc-icon-lg bg-primary-subtle text-primary"><i class="bi bi-disc"></i></div>
-              <div>
-                <h3 class="h6 mb-1">Freinage</h3>
-                <span class="badge bg-success-subtle text-success-emphasis">Actif</span>
-              </div>
-            </div>
-            <p class="text-muted small mb-3">Remplacement des plaquettes et contrôle des disques avant/arrière.</p>
-            <div class="d-flex justify-content-between align-items-center pt-2 border-top">
-              <span class="small text-muted"><i class="bi bi-clock me-1"></i>1h30</span>
-              <span class="fw-bold text-primary">30 000 BIF</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-4">
-        <div class="card h-100 card-hover shadow-sm">
-          <div class="card-body">
-            <div class="d-flex align-items-start gap-3 mb-3">
-              <div class="svc-icon-lg bg-primary-subtle text-primary"><i class="bi bi-wrench-adjustable"></i></div>
-              <div>
-                <h3 class="h6 mb-1">Révision générale</h3>
-                <span class="badge bg-success-subtle text-success-emphasis">Actif</span>
-              </div>
-            </div>
-            <p class="text-muted small mb-3">Contrôle complet du véhicule : niveaux, freins, suspensions, éclairage.</p>
-            <div class="d-flex justify-content-between align-items-center pt-2 border-top">
-              <span class="small text-muted"><i class="bi bi-clock me-1"></i>2h00</span>
-              <span class="fw-bold text-primary">45 000 BIF</span>
-            </div>
-          </div>
-        </div>
-      </div>
+      @endforelse
 
       <div class="col-md-6 col-lg-4">
         <div class="card h-100 card-hover shadow-sm border-dashed">
@@ -384,7 +418,6 @@
           </div>
         </div>
       </div>
-
     </div>
   </div>
 </section>
@@ -401,8 +434,8 @@
     </div>
 
     <div class="table-responsive">
-      <table class="table table-pieces align-middle">
-        <thead>
+      <table class="table table-hover align-middle">
+        <thead class="table-light">
           <tr>
             <th>Référence</th>
             <th>Pièce</th>
@@ -412,48 +445,27 @@
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td class="text-muted small">FH-2201</td>
-            <td class="fw-medium">Filtre à huile</td>
-            <td>8 000 BIF <span class="text-muted small">/ pièce</span></td>
-            <td><span class="badge bg-success-subtle text-success-emphasis"><i class="bi bi-check-circle me-1"></i>En stock (24)</span></td>
-            <td class="text-muted small">6 mois</td>
-          </tr>
-          <tr>
-            <td class="text-muted small">PF-1042</td>
-            <td class="fw-medium">Plaquettes de frein avant</td>
-            <td>35 000 BIF <span class="text-muted small">/ jeu</span></td>
-            <td><span class="badge bg-warning-subtle text-warning-emphasis"><i class="bi bi-exclamation-triangle me-1"></i>Stock faible (6)</span></td>
-            <td class="text-muted small">—</td>
-          </tr>
-          <tr>
-            <td class="text-muted small">FA-3305</td>
-            <td class="fw-medium">Filtre à air</td>
-            <td>12 000 BIF <span class="text-muted small">/ pièce</span></td>
-            <td><span class="badge bg-success-subtle text-success-emphasis"><i class="bi bi-check-circle me-1"></i>En stock (15)</span></td>
-            <td class="text-muted small">—</td>
-          </tr>
-          <tr>
-            <td class="text-muted small">HM-5030</td>
-            <td class="fw-medium">Huile moteur 5W30 (5L)</td>
-            <td>45 000 BIF <span class="text-muted small">/ bidon</span></td>
-            <td><span class="badge bg-danger-subtle text-danger-emphasis"><i class="bi bi-x-circle me-1"></i>Rupture de stock</span></td>
-            <td class="text-muted small">—</td>
-          </tr>
-          <tr>
-            <td class="text-muted small">BAT-60A</td>
-            <td class="fw-medium">Batterie 60Ah</td>
-            <td>150 000 BIF <span class="text-muted small">/ pièce</span></td>
-            <td><span class="badge bg-warning-subtle text-warning-emphasis"><i class="bi bi-exclamation-triangle me-1"></i>Stock faible (3)</span></td>
-            <td class="text-muted small">12 mois</td>
-          </tr>
-          <tr>
-            <td class="text-muted small">CD-7789</td>
-            <td class="fw-medium">Courroie de distribution</td>
-            <td>60 000 BIF <span class="text-muted small">/ pièce</span></td>
-            <td><span class="badge bg-success-subtle text-success-emphasis"><i class="bi bi-check-circle me-1"></i>En stock (12)</span></td>
-            <td class="text-muted small">12 mois</td>
-          </tr>
+          @forelse($garage->pieces as $piece)
+            <tr>
+              <td class="text-muted small">{{ $piece->reference ?? 'REF-'.$piece->id }}</td>
+              <td class="fw-medium">{{ $piece->nom }}</td>
+              <td>{{ number_format($piece->prix_unitaire, 0, ',', ' ') }} BIF <span class="text-muted small">/ {{ $piece->unite ?? 'unité' }}</span></td>
+              <td>
+                @if($piece->quantite_stock > 5)
+                  <span class="badge bg-success-subtle text-success-emphasis"><i class="bi bi-check-circle me-1"></i>En stock ({{ $piece->quantite_stock }})</span>
+                @elseif($piece->quantite_stock > 0)
+                  <span class="badge bg-warning-subtle text-warning-emphasis"><i class="bi bi-exclamation-triangle me-1"></i>Stock faible ({{ $piece->quantite_stock }})</span>
+                @else
+                  <span class="badge bg-danger-subtle text-danger-emphasis"><i class="bi bi-x-circle me-1"></i>Rupture de stock</span>
+                @endif
+              </td>
+              <td class="text-muted small">{{ $piece->garantie_mois ? $piece->garantie_mois.' mois' : '—' }}</td>
+            </tr>
+          @empty
+            <tr>
+              <td colspan="5" class="text-center text-muted py-4">Aucune pièce disponible dans l'inventaire public.</td>
+            </tr>
+          @endforelse
         </tbody>
       </table>
     </div>
@@ -469,33 +481,39 @@
         <div class="card border-0 shadow-sm h-100">
           <div class="card-body p-4 p-lg-5">
             <span class="fw-semibold text-primary">Contact</span>
-            <h2 class="h3 mt-2 mb-4">Prendre contact avec AutoPro Bujumbura</h2>
+            <h2 class="h3 mt-2 mb-4">Prendre contact avec {{ $garage->nom }}</h2>
             <ul class="list-unstyled d-flex flex-column gap-3 mb-4">
               <li class="d-flex gap-3">
                 <div class="svc-icon-lg bg-primary-subtle text-primary"><i class="bi bi-geo-alt"></i></div>
                 <div>
                   <div class="fw-medium">Adresse</div>
-                  <span class="text-muted small">Avenue de la Mission, Rohero, Bujumbura</span>
+                  <span class="text-muted small">{{ $garage->adresse ?? 'Non renseignée' }}</span>
                 </div>
               </li>
               <li class="d-flex gap-3">
                 <div class="svc-icon-lg bg-primary-subtle text-primary"><i class="bi bi-telephone"></i></div>
                 <div>
                   <div class="fw-medium">Téléphone</div>
-                  <span class="text-muted small">+257 79 000 000</span>
+                  <span class="text-muted small">{{ $garage->telephone ?? 'Non renseigné' }}</span>
                 </div>
               </li>
               <li class="d-flex gap-3">
                 <div class="svc-icon-lg bg-primary-subtle text-primary"><i class="bi bi-envelope"></i></div>
                 <div>
                   <div class="fw-medium">Email</div>
-                  <span class="text-muted small">autopro.bujumbura@garagecenter.bi</span>
+                  <span class="text-muted small">{{ $garage->email }}</span>
                 </div>
               </li>
             </ul>
             <div class="d-flex flex-wrap gap-2">
-              <a href="tel:+25779000000" class="btn btn-outline-secondary"><i class="bi bi-telephone me-1"></i>Appeler</a>
-              <a href="#" class="btn btn-primary"><i class="bi bi-calendar-check me-1"></i>Prendre rendez-vous</a>
+              @if($garage->telephone)
+                <a href="tel:{{ $garage->telephone }}" class="btn btn-outline-secondary"><i class="bi bi-telephone me-1"></i>Appeler</a>
+              @endif
+              @auth
+                <a href="{{ route('client.rdv.create', ['garage' => $garage->id]) }}" class="btn btn-primary"><i class="bi bi-calendar-check me-1"></i>Prendre rendez-vous</a>
+              @else
+                <a href="{{ route('garage.login') }}" class="btn btn-primary"><i class="bi bi-calendar-check me-1"></i>Connectez-vous pour RDV</a>
+              @endauth
             </div>
           </div>
         </div>
@@ -506,80 +524,6 @@
     </div>
   </div>
 </section>
-
- 
-
-<!-- FOOTER -->
-<footer class="bg-dark text-white-50 py-6 py-lg-8">
-  <div class="container">
-    <div class="row gy-5 pb-5">
-      <div class="col-xl-4 col-lg-12 col-md-6 col-12">
-        <div class="d-flex flex-column gap-3">
-          <div class="fw-bold fs-4 text-white">Garage<span class="text-primary">Center</span></div>
-          <p class="mb-0 small">La plateforme SaaS qui connecte automobilistes et garages, et digitalise la gestion quotidienne d'un garage automobile.</p>
-          <div class="d-flex gap-2 mt-2">
-            <a href="#" class="btn btn-outline-light btn-sm rounded-circle"><i class="bi bi-facebook"></i></a>
-            <a href="#" class="btn btn-outline-light btn-sm rounded-circle"><i class="bi bi-twitter-x"></i></a>
-            <a href="#" class="btn btn-outline-light btn-sm rounded-circle"><i class="bi bi-instagram"></i></a>
-            <a href="#" class="btn btn-outline-light btn-sm rounded-circle"><i class="bi bi-linkedin"></i></a>
-          </div>
-        </div>
-      </div>
-      <div class="col-xl-2 col-md-3 col-6">
-        <div class="d-flex flex-column gap-3">
-          <span class="text-white">Plateforme</span>
-          <ul class="list-unstyled mb-0 d-flex flex-column gap-2 small">
-            <li><a href="index.html#garages" class="link-light link-opacity-75 text-decoration-none">Garages</a></li>
-            <li><a href="index.html#services" class="link-light link-opacity-75 text-decoration-none">Services</a></li>
-            <li><a href="index.html#tarifs" class="link-light link-opacity-75 text-decoration-none">Tarifs</a></li>
-            <li><a href="index.html#guides" class="link-light link-opacity-75 text-decoration-none">Guides</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="col-xl-2 col-md-3 col-6">
-        <div class="d-flex flex-column gap-3">
-          <span class="text-white">Compte</span>
-          <ul class="list-unstyled mb-0 d-flex flex-column gap-2 small">
-            <li><a href="#" class="link-light link-opacity-75 text-decoration-none">Connexion</a></li>
-            <li><a href="#" class="link-light link-opacity-75 text-decoration-none">Créer un compte</a></li>
-            <li><a href="#" class="link-light link-opacity-75 text-decoration-none">Inscrire un garage</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="col-xl-2 col-md-3 col-12">
-        <div class="d-flex flex-column gap-3">
-          <span class="text-white">Assistance</span>
-          <ul class="list-unstyled mb-0 d-flex flex-column gap-2 small">
-            <li><a href="index.html#contact" class="link-light link-opacity-75 text-decoration-none">Contact</a></li>
-            <li><a href="#" class="link-light link-opacity-75 text-decoration-none">FAQ</a></li>
-            <li><a href="#" class="link-light link-opacity-75 text-decoration-none">Aide</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="col-xl-2 col-lg-3 col-md-6 col-12">
-        <div class="d-flex flex-column gap-3">
-          <span class="text-white">Contact</span>
-          <ul class="list-unstyled mb-0 d-flex flex-column gap-2 small">
-            <li>Tél : <span class="fw-semibold text-white-50">+257 79 000 000</span></li>
-            <li>Horaires : <span class="fw-semibold text-white-50">8h–18h</span></li>
-            <li>Email : <span class="fw-semibold text-white-50">contact@garagecenter.bi</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <div class="row align-items-center border-top border-secondary pt-3 g-2">
-      <div class="col-lg-6 col-12 text-center text-lg-start small">
-        <span>© 2026 GarageCenter. Tous droits réservés.</span>
-      </div>
-      <div class="col-lg-6 col-12">
-        <nav class="nav justify-content-center justify-content-lg-end small">
-          <a class="nav-link link-light link-opacity-75 px-2" href="#">Conditions d'utilisation</a>
-          <a class="nav-link link-light link-opacity-75 px-2" href="#">Confidentialité</a>
-        </nav>
-      </div>
-    </div>
-  </div>
-</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>

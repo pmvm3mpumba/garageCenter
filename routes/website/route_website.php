@@ -51,8 +51,12 @@ Route::prefix('garage')->name('garage.')->group(function () {
 
     // Landing page & Annuaire dynamique
     Route::get('/index', [WebSiteController::class, 'index'])->name('index');
+ 
+    // Connexion
+    Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
+    Route::post('/login', [AuthenticatedSessionController::class, 'store'])->name('login.store');
+    Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 
-    Route::get('/login', function(){ return view("website.login"); })->name('login');
 
     // Fiche détaillée d'un garage
     Route::get('/details/{garage}', [WebSiteController::class, 'show'])->name('details');

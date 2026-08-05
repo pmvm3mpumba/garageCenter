@@ -194,7 +194,7 @@
 
           <div class="float-pill bg-white rounded-pill px-3 py-2 d-none d-md-flex align-items-center gap-2" style="top:5%; left:0;">
             <i class="bi bi-shop text-primary"></i>
-            <span class="small fw-semibold">120+ garages abonnés</span>
+            <span class="small fw-semibold">{{ $stats['total_garages'] }} garages abonnés</span>
           </div>
           <div class="float-pill bg-white rounded-pill px-3 py-2 d-none d-md-flex align-items-center gap-2" style="top:45%; right:0;">
             <i class="bi bi-calendar-check text-primary"></i>
@@ -214,36 +214,7 @@
 <div class="container">
   <div class="row justify-content-center">
     <div class="col-xl-10">
-      <div class="bg-white shadow rounded-3 mt-n6 mt-lg-n8 border position-relative">
-        <div class="row justify-content-around py-5 gy-4 gy-lg-0 text-center">
-          <div class="col-6 col-lg-3 px-4">
-            <div class="h2 mb-0 fw-bold text-primary">120+</div>
-            <span class="text-muted">Garages abonnés</span>
-          </div>
-          <div class="col-6 col-lg-3 px-4">
-            <div class="h2 mb-0 fw-bold text-primary">14</div>
-            <span class="text-muted">Villes couvertes</span>
-          </div>
-          <div class="col-6 col-lg-3 px-4">
-            <div class="h2 mb-0 fw-bold text-primary">9 500+</div>
-            <span class="text-muted">Clients inscrits</span>
-          </div>
-          <div class="col-6 col-lg-3 px-4">
-            <div class="h2 mb-0 fw-bold text-primary">4.8/5</div>
-            <span class="text-muted">Satisfaction moyenne</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- A PROPOS / VALEURS -->
-<section class="py-6 py-lg-8">
-  <div class="container">
-    <div class="row justify-content-center">
-      <div class="col-xl-10">
-        <div class="bg-white shadow rounded-3 mt-n6 mt-lg-n8 border position-relative">
+       <div class="bg-white shadow rounded-3 mt-n6 mt-lg-n8 border position-relative">
           <div class="row justify-content-around py-5 gy-4 gy-lg-0 text-center">
             <div class="col-6 col-lg-3 px-4">
               <div class="h2 mb-0 fw-bold text-primary">{{ $stats['total_garages'] }}</div>
@@ -256,18 +227,14 @@
             <div class="col-6 col-lg-3 px-4">
               <div class="h2 mb-0 fw-bold text-primary">{{ $stats['total_clients'] }}</div>
               <span class="text-muted">Clients inscrits</span>
-            </div>
-            <div class="col-6 col-lg-3 px-4">
-              <div class="h2 mb-0 fw-bold text-primary">4.8/5</div>
-              <span class="text-muted">Satisfaction moyenne</span>
-            </div>
+            </div> 
           </div>
         </div>
-      </div>
     </div>
   </div>
-</section>
+</div>
 
+ 
 <!-- GARAGES (liste complète, paginée) -->
 <section id="garages" class="py-6 py-lg-8 bg-light">
   <div class="container">
@@ -290,13 +257,7 @@
             <div class="card-body">
               <h5 class="card-title mb-1">{{ $garage->nom }}</h5>
               <p class="text-muted small mb-2"><i class="bi bi-geo-alt"></i> {{ $garage->adresse ?? 'Adresse non renseignée' }}</p>
-              
-              <div class="d-flex align-items-center gap-2 mb-2">
-                <span class="text-warning"><i class="bi bi-star-fill"></i></span>
-                <span class="fw-semibold">4.8</span>
-                <span class="text-muted small">(Avis clients)</span>
-              </div>
-              
+               
               <p class="text-muted small garage-desc mb-3">
                 {{ Str::limit($garage->informations_complementaires ?? 'Atelier mécanique et diagnostic électronique professionnel.', 100) }}
               </p>
