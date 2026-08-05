@@ -1,76 +1,76 @@
-<?php
+<?php 
 
+// use App\Http\Controllers\Auth\RegisteredUserController;
+// use App\Http\Controllers\WebSiteSpace\GarageController;
+// use Illuminate\Support\Facades\Route;
 
-// Route::prefix('garage')->group(function () { 
+// Route::prefix('garage')->name('garage.')->group(function () {
 
-//     // index
+//     // Accueil / annuaire des garages
 //     Route::get('/index', function () {
 //         return view('website.index');
-//     })->name('testex');
+//     })->name('index');
 
-//     // Login
+//     // Connexion (à dynamiser à l'étape suivante)
 //     Route::get('/login', function () {
 //         return view('website.login');
-//     })->name('testex');
+//     })->name('login');
 
-//     // details
+//     // Fiche détaillée d'un garage
 //     Route::get('/details', function () {
 //         return view('website.garage_details');
-//     })->name('testex');
+//     })->name('details');
 
-//     // inscription
-//     Route::get('/inscription', function () {
-//         return view('website.inscription');
-//     })->name('testex');
+//     // Création de compte : GET affiche le formulaire, POST le traite
+//     Route::get('/inscription', [RegisteredUserController::class, 'create'])->name('inscription');
+//     Route::post('/inscription', [RegisteredUserController::class, 'store'])->name('inscription.store');
 
-//     // create_garage
-//     Route::get('/create', function () {
-//         return view('website.create_garage');
-//     })->name('testex');
+//     // Tout ce qui suit nécessite d'être connecté
+//     Route::middleware('auth')->group(function () {
+
+//         // Écran de suggestion affiché juste après l'inscription
+//         Route::get('/bienvenue', [RegisteredUserController::class, 'welcome'])->name('bienvenue');
+
+//         // Création de garage : GET affiche le formulaire, POST le traite
+//         Route::get('/create', [GarageController::class, 'create'])->name('create');
+//         Route::post('/create', [GarageController::class, 'store'])->name('create.store');
+
+//         // Écran "en attente d'activation" après la création
+//         Route::get('/create/{garage}/succes', [GarageController::class, 'success'])->name('create.success');
+
+//     });
 
 // });
 
-
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\WebSiteSpace\GarageController;
+use App\Http\Controllers\WebSiteSpace\WebSiteController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('garage')->name('garage.')->group(function () {
 
-    // Accueil / annuaire des garages
-    Route::get('/index', function () {
-        return view('website.index');
-    })->name('index');
+    // Landing page & Annuaire dynamique
+    Route::get('/index', [WebSiteController::class, 'index'])->name('index');
 
-    // Connexion (à dynamiser à l'étape suivante)
-    Route::get('/login', function () {
-        return view('website.login');
-    })->name('login');
+    Route::get('/login', function(){ return view("website.login"); })->name('login');
 
     // Fiche détaillée d'un garage
-    Route::get('/details', function () {
-        return view('website.garage_details');
-    })->name('details');
+    Route::get('/details/{garage}', [WebSiteController::class, 'show'])->name('details');
 
-    // Création de compte : GET affiche le formulaire, POST le traite
+    // Inscription & Connexion
     Route::get('/inscription', [RegisteredUserController::class, 'create'])->name('inscription');
     Route::post('/inscription', [RegisteredUserController::class, 'store'])->name('inscription.store');
 
-    // Tout ce qui suit nécessite d'être connecté
+    // Espace Authentifié
     Route::middleware('auth')->group(function () {
 
-        // Écran de suggestion affiché juste après l'inscription
         Route::get('/bienvenue', [RegisteredUserController::class, 'welcome'])->name('bienvenue');
 
-        // Création de garage : GET affiche le formulaire, POST le traite
+        // Création & suivi du garage par le client/garagiste
         Route::get('/create', [GarageController::class, 'create'])->name('create');
         Route::post('/create', [GarageController::class, 'store'])->name('create.store');
-
-        // Écran "en attente d'activation" après la création
         Route::get('/create/{garage}/succes', [GarageController::class, 'success'])->name('create.success');
 
     });
 
 });
-
-

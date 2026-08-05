@@ -79,6 +79,7 @@
   .avatar-md{ width:52px; height:52px; object-fit:cover; }
 </style>
 </head>
+
 <body class="bg-white">
 
 <!-- UTILITY TOP BAR -->
@@ -506,62 +507,7 @@
   </div>
 </section>
 
-<!-- GARAGES SIMILAIRES -->
-<section class="py-6 py-lg-8">
-  <div class="container">
-    <div class="row mb-5">
-      <div class="col-lg-7">
-        <span class="fw-semibold text-primary">À découvrir aussi</span>
-        <h2 class="h1 mt-2 mb-0">Garages similaires</h2>
-      </div>
-    </div>
-    <div class="row g-4">
-
-      <div class="col-md-6 col-lg-4">
-        <a href="garage-detail.html" class="text-decoration-none text-body">
-          <div class="card h-100 card-hover shadow-sm">
-            <div class="mini-cover" style="background-image:url('https://images.unsplash.com/photo-1675034743372-672c3c3f8377?q=80&w=800&auto=format&fit=crop');"></div>
-            <div class="card-body">
-              <h3 class="h6 mb-1">SpeedFix Garage</h3>
-              <p class="text-muted small mb-2"><i class="bi bi-geo-alt"></i> Kinindo, Bujumbura</p>
-              <span class="badge bg-secondary-subtle text-secondary-emphasis me-1">Carrosserie</span>
-              <span class="badge bg-secondary-subtle text-secondary-emphasis">Peinture</span>
-            </div>
-          </div>
-        </a>
-      </div>
-
-      <div class="col-md-6 col-lg-4">
-        <a href="garage-detail.html" class="text-decoration-none text-body">
-          <div class="card h-100 card-hover shadow-sm">
-            <div class="mini-cover" style="background-image:url('https://images.unsplash.com/photo-1596986952526-3be237187071?q=80&w=800&auto=format&fit=crop');"></div>
-            <div class="card-body">
-              <h3 class="h6 mb-1">MotorPlus Services</h3>
-              <p class="text-muted small mb-2"><i class="bi bi-geo-alt"></i> Gitega, Centre-ville</p>
-              <span class="badge bg-secondary-subtle text-secondary-emphasis me-1">Vidange</span>
-              <span class="badge bg-secondary-subtle text-secondary-emphasis">Freins</span>
-            </div>
-          </div>
-        </a>
-      </div>
-
-      <div class="col-md-6 col-lg-4">
-        <a href="garage-detail.html" class="text-decoration-none text-body">
-          <div class="card h-100 card-hover shadow-sm">
-            <div class="mini-cover" style="background-image:url('https://images.unsplash.com/photo-1591278169757-deac26e49555?q=80&w=800&auto=format&fit=crop');"></div>
-            <div class="card-body">
-              <h3 class="h6 mb-1">TechAuto Garage</h3>
-              <p class="text-muted small mb-2"><i class="bi bi-geo-alt"></i> Muha, Bujumbura</p>
-              <span class="badge bg-secondary-subtle text-secondary-emphasis me-1">Mécanique</span>
-              <span class="badge bg-secondary-subtle text-secondary-emphasis">Suspension</span>
-            </div>
-          </div>
-        </a>
-      </div>
-
-    </div>
-  </div>
-</section>
+ 
 
 <!-- FOOTER -->
 <footer class="bg-dark text-white-50 py-6 py-lg-8">
