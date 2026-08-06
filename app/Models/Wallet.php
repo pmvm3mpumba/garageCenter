@@ -3,12 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Model;
 
 class Wallet extends Model
-{
-    use HasFactory;
+{ 
 
     protected $table = 'wallets';
 
@@ -33,4 +33,31 @@ class Wallet extends Model
             default => $this->belongsTo(User::class, 'owner_id'),
         };
     }
+
+    // public function owner(): BelongsTo
+    // {
+    //     return $this->belongsTo(User::class, 'owner_id');
+    // }
+
+
+    public function transactions(): HasMany
+    {
+        return $this->hasMany(Transaction::class);
+    }
+
+    public function depositRequests(): HasMany
+    {
+        return $this->hasMany(DepositRequest::class);
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'balance' => 'decimal:2',
+        ];
+    }
 }
+ 
+
+
+ 

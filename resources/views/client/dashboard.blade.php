@@ -36,7 +36,7 @@
 
         @if ($prochainRdv)
             <p class="text-sm text-slate-600">
-                <strong>{{ $prochainRdv->vehicle->label }}</strong><br>
+                <strong>{{ $prochainRdv?->vehicle?->plaque_immatriculation }}</strong><br>
                 {{ $prochainRdv->service_souhaite ?? $prochainRdv->service?->nom ?? 'Service non précisé' }}<br>
                 {{ $prochainRdv->date_souhaitee?->translatedFormat('d M Y à H:i') }}
             </p>

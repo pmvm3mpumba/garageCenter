@@ -66,15 +66,17 @@
                     <span>{{ auth()->user()?->full_name ?? 'Profil' }}</span>
                 </a>
                 @if (app()->environment('local'))
-                    <form action="{{ route('dev.logout') }}" method="POST" class="mt-1">
+                    <form method="POST" action="{{ route('client.logout') }}">
                         @csrf
-                        <button type="submit" class="w-full text-left flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-white/10 text-white/60 text-xs">
-                            <span>🚪</span> Déconnexion (dev)
+                        <button type="submit" class="dropdown-item text-danger" style="padding:10px; color:red">
+                            <i class="fe fe-power me-2"></i>Déconnexion
                         </button>
                     </form>
                 @endif
             </div>
         </aside>
+
+
 
         <div class="flex-1 flex flex-col min-w-0">
             <header class="bg-white border-b border-slate-200 px-8 py-4 flex items-center justify-between">

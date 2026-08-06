@@ -12,6 +12,7 @@ use App\Http\Controllers\Client\RendezVousController;
 use App\Http\Controllers\Client\VehicleController;
 use App\Http\Controllers\Client\WalletController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Auth\AuthenticatedSessionController;
 
 Route::view('/client/invoices', 'welcome')->name('billing.invoices.index');
 Route::view('/client/invoices/{id}', 'welcome')->name('billing.invoices.show');
@@ -62,4 +63,5 @@ Route::prefix('client')
         Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
         Route::post('/notifications/{notification}/lu', [NotificationController::class, 'markRead'])->name('notifications.mark-read');
         Route::post('/notifications/tout-lu', [NotificationController::class, 'markAllRead'])->name('notifications.mark-all-read');
+        Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
     });
