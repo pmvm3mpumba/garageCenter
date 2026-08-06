@@ -109,7 +109,7 @@ class User extends Authenticatable
      // --- Relations transverses (utilisées par les 3 espaces) ---
  
      public function garageUsers(): HasMany
-     {
+    {
          return $this->hasMany(GarageUser::class);
      }
  
@@ -207,7 +207,7 @@ class User extends Authenticatable
      {
          return $this->hasMany(ReclamationGarantie::class);
      }
-}
+} 
 
 
 
