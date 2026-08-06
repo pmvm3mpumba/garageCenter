@@ -7,13 +7,14 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class GarageUser extends Model
 {
+    public $timestamps = false;
+
     protected $fillable = [
         'garage_id',
         'user_id',
-        'role', // 'ADMIN' | 'CLIENT'
+        'role',
+        'joined_at',
     ];
-
-    public $timestamps = false; // la table n'a que joined_at, pas de updated_at
 
     protected $casts = [
         'joined_at' => 'datetime',

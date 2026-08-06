@@ -5,6 +5,7 @@ namespace App\Models;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -62,6 +63,11 @@ class User extends Authenticatable
     /**
      * Tous les garages liés à cet utilisateur (via garage_users), avec son rôle sur chacun.
      */
+    public function garageUsers(): HasMany
+    {
+        return $this->hasMany(GarageUser::class);
+    }
+
     public function garages(): BelongsToMany
     {
         return $this->belongsToMany(Garage::class, 'garage_users')
