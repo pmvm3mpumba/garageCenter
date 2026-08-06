@@ -154,3 +154,4 @@ class SubscriptionSeeder extends Seeder
         }
     }
 }
+

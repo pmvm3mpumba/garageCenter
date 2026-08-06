@@ -34,8 +34,7 @@ use App\Http\Controllers\Auth\AuthenticatedSessionController;
 $placeholder = fn (string $titre) => fn () => view('admin.placeholder', ['titre' => $titre]);
 
 Route::middleware(['auth', EnsureGarageContext::class])
-    ->prefix('admin')
-    ->name('admin.')
+    ->prefix('admin')->name('admin.')
     ->group(function () use ($placeholder) {
 
         // ================= TABLEAU DE BORD (réellement développé) =================
