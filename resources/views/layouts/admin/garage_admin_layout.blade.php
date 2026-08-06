@@ -74,7 +74,7 @@
   <!-- SIDEBAR -->
   <nav class="navbar-vertical navbar">
     <div class="vh-100" data-simplebar>
-      <a class="navbar-brand fw-bold fs-3 text-white px-4 py-3 d-block text-decoration-none" href="{{ route('garage.dashboard') }}">
+      <a class="navbar-brand fw-bold fs-3 text-white px-4 py-3 d-block text-decoration-none" href="{{ route('admin.dashboard') }}">
         Garage<span class="text-primary">Center</span>
       </a>
 
@@ -82,14 +82,14 @@
 
         <!-- TABLEAU DE BORD -->
         <li class="nav-item">
-          <a class="nav-link {{ request()->routeIs('garage.dashboard') ? 'active' : '' }}" href="{{ route('garage.dashboard') }}">
+          <a class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}">
             <i class="nav-icon fe fe-home me-2"></i> Tableau de bord
           </a>
         </li>
 
         <!-- RENDEZ-VOUS -->
         <li class="nav-item">
-          <a class="nav-link {{ request()->routeIs('garage.rendez-vous.*') ? 'active' : '' }}" href="{{ route('garage.rendez-vous.index') }}">
+          <a class="nav-link {{ request()->routeIs('admin.rendez-vous.*') ? 'active' : '' }}" href="{{ route('admin.rendez-vous.index') }}">
             <i class="nav-icon fe fe-calendar me-2"></i> Rendez-vous
             @if(($rdvEnAttenteCount ?? 0) > 0)
               <span class="badge bg-primary rounded-pill ms-auto">{{ $rdvEnAttenteCount }}</span>
@@ -99,16 +99,16 @@
 
         <!-- DIAGNOSTICS & DEVIS -->
         <li class="nav-item">
-          <a class="nav-link {{ request()->routeIs('garage.diagnostics.*','garage.devis.*') ? '' : 'collapsed' }}" href="#" data-bs-toggle="collapse" data-bs-target="#navDevis">
+          <a class="nav-link {{ request()->routeIs('admin.diagnostics.*','admin.devis.*') ? '' : 'collapsed' }}" href="#" data-bs-toggle="collapse" data-bs-target="#navDevis">
             <i class="nav-icon fe fe-file-text me-2"></i> Diagnostics & Devis
           </a>
-          <div id="navDevis" class="collapse {{ request()->routeIs('garage.diagnostics.*','garage.devis.*') ? 'show' : '' }}" data-bs-parent="#sideNavbar">
+          <div id="navDevis" class="collapse {{ request()->routeIs('admin.diagnostics.*','admin.devis.*') ? 'show' : '' }}" data-bs-parent="#sideNavbar">
             <ul class="nav flex-column">
               <li class="nav-item">
-                <a class="nav-link {{ request()->routeIs('garage.diagnostics.*') ? 'active' : '' }}" href="{{ route('garage.diagnostics.index') }}">Diagnostics</a>
+                <a class="nav-link {{ request()->routeIs('admin.diagnostics.*') ? 'active' : '' }}" href="{{ route('admin.diagnostics.index') }}">Diagnostics</a>
               </li>
               <li class="nav-item">
-                <a class="nav-link {{ request()->routeIs('garage.devis.*') ? 'active' : '' }}" href="{{ route('garage.devis.index') }}">Devis clients</a>
+                <a class="nav-link {{ request()->routeIs('admin.devis.*') ? 'active' : '' }}" href="{{ route('admin.devis.index') }}">Devis clients</a>
               </li>
             </ul>
           </div>
@@ -116,19 +116,19 @@
 
         <!-- INTERVENTIONS -->
         <li class="nav-item">
-          <a class="nav-link {{ request()->routeIs('garage.interventions.*') ? '' : 'collapsed' }}" href="#" data-bs-toggle="collapse" data-bs-target="#navInterventions">
+          <a class="nav-link {{ request()->routeIs('admin.interventions.*') ? '' : 'collapsed' }}" href="#" data-bs-toggle="collapse" data-bs-target="#navInterventions">
             <i class="nav-icon fe fe-tool me-2"></i> Interventions
           </a>
-          <div id="navInterventions" class="collapse {{ request()->routeIs('garage.interventions.*') ? 'show' : '' }}" data-bs-parent="#sideNavbar">
+          <div id="navInterventions" class="collapse {{ request()->routeIs('admin.interventions.*') ? 'show' : '' }}" data-bs-parent="#sideNavbar">
             <ul class="nav flex-column">
               <li class="nav-item">
-                <a class="nav-link {{ request()->routeIs('garage.interventions.index') ? 'active' : '' }}" href="{{ route('garage.interventions.index') }}">En cours & Planifiées</a>
+                <a class="nav-link {{ request()->routeIs('admin.interventions.index') ? 'active' : '' }}" href="{{ route('admin.interventions.index') }}">En cours & Planifiées</a>
               </li>
               <li class="nav-item">
-                <a class="nav-link {{ request()->routeIs('garage.interventions.create-directe') ? 'active' : '' }}" href="{{ route('garage.interventions.create-directe') }}">+ Intervention directe</a>
+                <a class="nav-link {{ request()->routeIs('admin.interventions.create-directe') ? 'active' : '' }}" href="{{ route('admin.interventions.create-directe') }}">+ Intervention directe</a>
               </li>
               <li class="nav-item">
-                <a class="nav-link {{ request()->routeIs('garage.interventions.terminees') ? 'active' : '' }}" href="{{ route('garage.interventions.terminees') }}">Historique terminées</a>
+                <a class="nav-link {{ request()->routeIs('admin.interventions.terminees') ? 'active' : '' }}" href="{{ route('admin.interventions.terminees') }}">Historique terminées</a>
               </li>
             </ul>
           </div>
@@ -136,23 +136,23 @@
 
         <!-- FACTURATION -->
         <li class="nav-item">
-          <a class="nav-link {{ request()->routeIs('garage.factures.*') ? 'active' : '' }}" href="{{ route('garage.factures.index') }}">
+          <a class="nav-link {{ request()->routeIs('admin.factures.*') ? 'active' : '' }}" href="{{ route('admin.factures.index') }}">
             <i class="nav-icon fe fe-dollar-sign me-2"></i> Factures & Encaisses
           </a>
         </li>
 
         <!-- CLIENTS & VEHICULES -->
         <li class="nav-item">
-          <a class="nav-link {{ request()->routeIs('garage.clients.*','garage.vehicules.*') ? '' : 'collapsed' }}" href="#" data-bs-toggle="collapse" data-bs-target="#navClients">
+          <a class="nav-link {{ request()->routeIs('admin.clients.*','admin.vehicules.*') ? '' : 'collapsed' }}" href="#" data-bs-toggle="collapse" data-bs-target="#navClients">
             <i class="nav-icon fe fe-users me-2"></i> Clients & Véhicules
           </a>
-          <div id="navClients" class="collapse {{ request()->routeIs('garage.clients.*','garage.vehicules.*') ? 'show' : '' }}" data-bs-parent="#sideNavbar">
+          <div id="navClients" class="collapse {{ request()->routeIs('admin.clients.*','admin.vehicules.*') ? 'show' : '' }}" data-bs-parent="#sideNavbar">
             <ul class="nav flex-column">
               <li class="nav-item">
-                <a class="nav-link {{ request()->routeIs('garage.clients.*') ? 'active' : '' }}" href="{{ route('garage.clients.index') }}">Répertoire clients</a>
+                <a class="nav-link {{ request()->routeIs('admin.clients.*') ? 'active' : '' }}" href="{{ route('admin.clients.index') }}">Répertoire clients</a>
               </li>
               <li class="nav-item">
-                <a class="nav-link {{ request()->routeIs('garage.vehicules.*') ? 'active' : '' }}" href="{{ route('garage.vehicules.index') }}">Parc véhicules</a>
+                <a class="nav-link {{ request()->routeIs('admin.vehicules.*') ? 'active' : '' }}" href="{{ route('admin.vehicules.index') }}">Parc véhicules</a>
               </li>
             </ul>
           </div>
@@ -160,13 +160,13 @@
 
         <!-- STOCK & PIECES -->
         <li class="nav-item">
-          <a class="nav-link {{ request()->routeIs('garage.pieces.*','garage.fournisseurs.*') ? '' : 'collapsed' }}" href="#" data-bs-toggle="collapse" data-bs-target="#navStock">
+          <a class="nav-link {{ request()->routeIs('admin.pieces.*','admin.fournisseurs.*') ? '' : 'collapsed' }}" href="#" data-bs-toggle="collapse" data-bs-target="#navStock">
             <i class="nav-icon fe fe-package me-2"></i> Stock & Fournisseurs
           </a>
-          <div id="navStock" class="collapse {{ request()->routeIs('garage.pieces.*','garage.fournisseurs.*') ? 'show' : '' }}" data-bs-parent="#sideNavbar">
+          <div id="navStock" class="collapse {{ request()->routeIs('admin.pieces.*','admin.fournisseurs.*') ? 'show' : '' }}" data-bs-parent="#sideNavbar">
             <ul class="nav flex-column">
               <li class="nav-item">
-                <a class="nav-link {{ request()->routeIs('garage.pieces.*') ? 'active' : '' }}" href="{{ route('garage.pieces.index') }}">
+                <a class="nav-link {{ request()->routeIs('admin.pieces.*') ? 'active' : '' }}" href="{{ route('admin.pieces.index') }}">
                   Catalogue pièces
                   @if(($piecesAlerteCount ?? 0) > 0)
                     <span class="badge bg-warning text-dark rounded-pill ms-auto">{{ $piecesAlerteCount }}</span>
@@ -174,7 +174,7 @@
                 </a>
               </li>
               <li class="nav-item">
-                <a class="nav-link {{ request()->routeIs('garage.fournisseurs.*') ? 'active' : '' }}" href="{{ route('garage.fournisseurs.index') }}">Fournisseurs</a>
+                <a class="nav-link {{ request()->routeIs('admin.fournisseurs.*') ? 'active' : '' }}" href="{{ route('admin.fournisseurs.index') }}">Fournisseurs</a>
               </li>
             </ul>
           </div>
@@ -182,28 +182,28 @@
 
         <!-- SERVICES -->
         <li class="nav-item">
-          <a class="nav-link {{ request()->routeIs('garage.services.*') ? 'active' : '' }}" href="{{ route('garage.services.index') }}">
+          <a class="nav-link {{ request()->routeIs('admin.services.*') ? 'active' : '' }}" href="{{ route('admin.services.index') }}">
             <i class="nav-icon fe fe-list me-2"></i> Prestations & Tarifs
           </a>
         </li>
 
         <!-- PORTEFEUILLE & FINANCES -->
         <li class="nav-item">
-          <a class="nav-link {{ request()->routeIs('garage.wallet.*') ? 'active' : '' }}" href="{{ route('garage.wallet.index') }}">
+          <a class="nav-link {{ request()->routeIs('admin.wallet.*') ? 'active' : '' }}" href="{{ route('admin.wallet.index') }}">
             <i class="nav-icon fe fe-credit-card me-2"></i> Portefeuille (Wallet)
           </a>
         </li>
 
         <!-- EQUIPE -->
         <li class="nav-item">
-          <a class="nav-link {{ request()->routeIs('garage.equipe.*') ? 'active' : '' }}" href="{{ route('garage.equipe.index') }}">
+          <a class="nav-link {{ request()->routeIs('admin.equipe.*') ? 'active' : '' }}" href="{{ route('admin.equipe.index') }}">
             <i class="nav-icon fe fe-user-check me-2"></i> Équipe & Mécaniciens
           </a>
         </li>
 
         <!-- PARAMETRES -->
         <li class="nav-item">
-          <a class="nav-link {{ request()->routeIs('garage.parametres.*') ? 'active' : '' }}" href="{{ route('garage.parametres.profil') }}">
+          <a class="nav-link {{ request()->routeIs('admin.parametres.*') ? 'active' : '' }}" href="{{ route('admin.parametres.profil') }}">
             <i class="nav-icon fe fe-settings me-2"></i> Configuration garage
           </a>
         </li>
@@ -263,10 +263,10 @@
               </div>
             </a>
             <div class="dropdown-menu dropdown-menu-end">
-              <a class="dropdown-item" href="{{ route('garage.parametres.profil') }}"><i class="fe fe-user me-2"></i>Profil</a>
-              <a class="dropdown-item" href="{{ route('garage.wallet.index') }}"><i class="fe fe-credit-card me-2"></i>Mon Portefeuille</a>
+              <a class="dropdown-item" href="{{ route('admin.parametres.profil') }}"><i class="fe fe-user me-2"></i>Profil</a>
+              <a class="dropdown-item" href="{{ route('admin.wallet.index') }}"><i class="fe fe-credit-card me-2"></i>Mon Portefeuille</a>
               <div class="dropdown-divider"></div>
-              <form method="POST" action="{{ route('logout') }}">
+              <form method="POST" action="{{ route('admin.logout') }}">
                 @csrf
                 <button type="submit" class="dropdown-item text-danger"><i class="fe fe-power me-2"></i>Déconnexion</button>
               </form>

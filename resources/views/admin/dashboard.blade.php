@@ -11,10 +11,10 @@
     <p class="text-muted mb-0">Aperçu en temps réel de l'activité de l'atelier <strong>{{ $garage->nom }}</strong>.</p>
   </div>
   <div class="col-md-auto mt-3 mt-md-0 d-flex gap-2">
-    <a href="{{ route('garage.interventions.create-directe', $garage) }}" class="btn btn-primary">
+    <a href="{{ route('admin.interventions.create-directe') }}" class="btn btn-primary">
       <i class="fe fe-plus-circle me-1"></i> Intervention directe
     </a>
-    <a href="{{ route('garage.rendez-vous.index', $garage) }}" class="btn btn-outline-secondary">
+    <a href="{{ route('admin.rendez-vous.index') }}" class="btn btn-outline-secondary">
       <i class="fe fe-calendar me-1"></i> Planning RDV
     </a>
   </div>
@@ -109,7 +109,7 @@
     <div class="card border-0 shadow-sm mb-4">
       <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
         <h5 class="mb-0 fw-bold"><i class="fe fe-clock me-2 text-primary"></i>Planning des rendez-vous du jour</h5>
-        <a href="{{ route('garage.rendez-vous.index', $garage) }}" class="btn btn-sm btn-link text-primary p-0">Voir tout</a>
+        <a href="{{ route('admin.rendez-vous.index') }}" class="btn btn-sm btn-link text-primary p-0">Voir tout</a>
       </div>
       <div class="table-responsive">
         <table class="table table-hover align-middle mb-0">
@@ -146,7 +146,7 @@
                   @endif
                 </td>
                 <td class="text-end">
-                  <a href="{{ route('garage.rendez-vous.show', [$garage, $rdv]) }}" class="btn btn-sm btn-outline-primary">Gérer</a>
+                  <a href="{{ route('admin.rendez-vous.show', $rdv) }}" class="btn btn-sm btn-outline-primary">Gérer</a>
                 </td>
               </tr>
             @empty
@@ -165,7 +165,7 @@
     <div class="card border-0 shadow-sm">
       <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
         <h5 class="mb-0 fw-bold"><i class="fe fe-settings me-2 text-primary"></i>Interventions en cours à l'atelier</h5>
-        <a href="{{ route('garage.interventions.index', $garage) }}" class="btn btn-sm btn-link text-primary p-0">Gérer l'atelier</a>
+        <a href="{{ route('admin.interventions.index') }}" class="btn btn-sm btn-link text-primary p-0">Gérer l'atelier</a>
       </div>
       <div class="table-responsive">
         <table class="table table-hover align-middle mb-0">
@@ -193,7 +193,7 @@
                   </span>
                 </td>
                 <td class="text-end">
-                  <a href="{{ route('garage.interventions.show', [$garage, $intervention]) }}" class="btn btn-sm btn-light">Fiche travail</a>
+                  <a href="{{ route('admin.interventions.show', $intervention) }}" class="btn btn-sm btn-light">Fiche travail</a>
                 </td>
               </tr>
             @empty
@@ -222,7 +222,7 @@
           <div class="fs-3 fw-bold text-primary">{{ number_format($soldeWallet, 0, ',', ' ') }} BIF</div>
         </div>
         <div class="d-grid gap-2">
-          <a href="{{ route('garage.wallet.index', $garage) }}" class="btn btn-primary btn-sm">
+          <a href="{{ route('admin.wallet.index') }}" class="btn btn-primary btn-sm">
             Demander un virement / Dépôt
           </a>
         </div>
@@ -254,7 +254,7 @@
       </ul>
       @if($piecesAlerte->count() > 0)
         <div class="card-footer bg-white text-center py-2">
-          <a href="{{ route('garage.pieces.index', $garage) }}" class="small fw-semibold text-primary">Réapprovisionner le stock &rarr;</a>
+          <a href="{{ route('admin.pieces.index') }}" class="small fw-semibold text-primary">Réapprovisionner le stock &rarr;</a>
         </div>
       @endif
     </div>
@@ -265,21 +265,21 @@
         <h5 class="mb-0 fw-bold"><i class="fe fe-zap me-2 text-warning"></i>Raccourcis rapides</h5>
       </div>
       <div class="list-group list-group-flush">
-        <a href="{{ route('garage.diagnostics.create', $garage) }}" class="list-group-item list-group-item-action d-flex align-items-center">
+        <a href="{{ route('admin.diagnostics.create') }}" class="list-group-item list-group-item-action d-flex align-items-center">
           <i class="fe fe-clipboard me-3 text-primary fs-4"></i>
           <div>
             <div class="fw-semibold">Créer une fiche de diagnostic</div>
             <small class="text-muted">Établir un bilan technique véhicule</small>
           </div>
         </a>
-        <a href="{{ route('garage.devis.create', $garage) }}" class="list-group-item list-group-item-action d-flex align-items-center">
+        <a href="{{ route('admin.devis.create') }}" class="list-group-item list-group-item-action d-flex align-items-center">
           <i class="fe fe-file-text me-3 text-success fs-4"></i>
           <div>
             <div class="fw-semibold">Nouveau devis client</div>
             <small class="text-muted">Chiffrer pièces et main-d'œuvre</small>
           </div>
         </a>
-        <a href="{{ route('garage.pieces.create', $garage) }}" class="list-group-item list-group-item-action d-flex align-items-center">
+        <a href="{{ route('admin.pieces.create') }}" class="list-group-item list-group-item-action d-flex align-items-center">
           <i class="fe fe-plus-square me-3 text-info fs-4"></i>
           <div>
             <div class="fw-semibold">Ajouter une référence pièce</div>

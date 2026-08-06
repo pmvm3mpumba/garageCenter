@@ -1,9 +1,91 @@
 <?php
 
+// use App\Http\Controllers\AdminSpace\DashboardController;
+
+// Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
+
+//     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+// });
+
 use App\Http\Controllers\AdminSpace\DashboardController;
+use App\Http\Middleware\AdminMidleware\EnsureGarageContext;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Auth\AuthenticatedSessionController;
 
-Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
 
-    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+/*
+|--------------------------------------------------------------------------
+| Espace ADMIN DE GARAGE
+|--------------------------------------------------------------------------
+| IMPORTANT : EnsureGarageContext doit être ajouté ici, sinon $garage
+| (utilisé dans le layout ET dans dashboard.blade.php) sera undefined
+| et provoquera une ErrorException dès le premier rendu de la page.
+|
+| Toutes les routes ci-dessous existent au minimum en tant que routes
+| nommées, même celles pas encore "vraiment" développées (via closure
+| + vue placeholder). C'est un choix volontaire : Blade lève une
+| RouteNotFoundException dès qu'un route() référence un nom absent,
+| MÊME si ce lien n'est pas sur la page affichée (le sidebar est chargé
+| partout). Sans ça, littéralement aucune page admin ne peut s'afficher
+| tant que 100% du menu n'est pas développé.
+*/
+// Closure locale (pas de fonction globale, pour éviter tout risque de collision de nom)
+$placeholder = fn (string $titre) => fn () => view('admin.placeholder', ['titre' => $titre]);
 
-});
+Route::middleware(['auth', EnsureGarageContext::class])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () use ($placeholder) {
+
+        // ================= TABLEAU DE BORD (réellement développé) =================
+        Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+        // Ajout pour le log Out
+        Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
+
+        // ================= RENDEZ-VOUS =================
+        Route::get('rendez-vous', $placeholder('Rendez-vous'))->name('rendez-vous.index');
+        Route::get('rendez-vous/{rendez_vous}', $placeholder('Détail rendez-vous'))->name('rendez-vous.show');
+
+        // ================= DIAGNOSTICS & DEVIS =================
+        Route::get('diagnostics', $placeholder('Diagnostics'))->name('diagnostics.index');
+        Route::get('diagnostics/creer', $placeholder('Nouveau diagnostic'))->name('diagnostics.create');
+
+        Route::get('devis', $placeholder('Devis'))->name('devis.index');
+        Route::get('devis/creer', $placeholder('Nouveau devis'))->name('devis.create');
+
+        // ================= INTERVENTIONS =================
+        Route::get('interventions', $placeholder('Interventions'))->name('interventions.index');
+        Route::get('interventions/directe/creer', $placeholder('Intervention directe'))->name('interventions.create-directe');
+        Route::get('interventions/terminees', $placeholder('Interventions terminées'))->name('interventions.terminees');
+        Route::get('interventions/{intervention}', $placeholder('Fiche intervention'))->name('interventions.show');
+
+        // ================= FACTURATION =================
+        Route::get('factures', $placeholder('Factures'))->name('factures.index');
+
+        // ================= CLIENTS & VEHICULES =================
+        Route::get('clients', $placeholder('Clients'))->name('clients.index');
+        Route::get('vehicules', $placeholder('Véhicules'))->name('vehicules.index');
+
+        // ================= STOCK & FOURNISSEURS =================
+        Route::get('pieces', $placeholder('Catalogue pièces'))->name('pieces.index');
+        Route::get('pieces/creer', $placeholder('Ajouter une pièce'))->name('pieces.create');
+        Route::get('fournisseurs', $placeholder('Fournisseurs'))->name('fournisseurs.index');
+
+        // ================= SERVICES =================
+        Route::get('services', $placeholder('Prestations & tarifs'))->name('services.index');
+
+        // ================= PORTEFEUILLE =================
+        Route::get('wallet', $placeholder('Portefeuille'))->name('wallet.index');
+
+        // ================= EQUIPE =================
+        Route::get('equipe', $placeholder('Équipe & mécaniciens'))->name('equipe.index');
+
+        // ================= PARAMETRES =================
+        Route::get('parametres/profil', $placeholder('Configuration du garage'))->name('parametres.profil');
+    });
+
+// À terme, remplacez chaque $placeholder(...) par un vrai controller
+// (ex: [RendezVousController::class, 'index']) au fur et à mesure
+// que vous développez chaque section.

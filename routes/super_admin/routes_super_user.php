@@ -9,10 +9,7 @@ use App\Http\Controllers\SuperAdmin\DepositRequestController;
 // TODO: réactiver le middleware auth + super_admin une fois l'authentification prête
 Route::prefix('super-admin')->name('super_admin.')->group(function () {
 
-
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-
-
 
     Route::get('/garages', [GarageController::class, 'index'])->name('garages.index');
     Route::get('/garages/{garage}', [GarageController::class, 'show'])->name('garages.show');

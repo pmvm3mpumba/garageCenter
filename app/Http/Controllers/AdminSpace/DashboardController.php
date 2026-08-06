@@ -59,7 +59,7 @@ class DashboardController extends Controller
         // 4. Listes pour les tableaux d'activité
         // Adaptation des relations ('user', 'vehicle', 'service') et tri par 'date_confirmee'
         $rdvAujourdhui = RendezVous::with(['user', 'vehicle', 'service'])
-            ->where('owner_id', $garage->id)
+            ->where('garage_id', $garage->id)
             ->whereDate('date_confirmee', $today)
             ->orderBy('date_confirmee', 'asc')
             ->get();

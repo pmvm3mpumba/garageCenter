@@ -14,8 +14,7 @@ Route::prefix('garage')->name('garage.')->group(function () {
 
     Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
     Route::post('/login', [AuthenticatedSessionController::class, 'store'])->name('login.store');
-    Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
-
+     
     Route::get('/details/{garage}', [WebSiteController::class, 'show'])->name('details');
 
     Route::get('/inscription', [RegisteredUserController::class, 'create'])->name('inscription');
@@ -28,3 +27,4 @@ Route::prefix('garage')->name('garage.')->group(function () {
         Route::get('/create/{garage}/succes', [GarageController::class, 'success'])->name('create.success');
     });
 });
+
