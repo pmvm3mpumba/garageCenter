@@ -18,16 +18,30 @@ class StoreGarageRequest extends FormRequest
     /**
      * @return array<string, mixed>
      */
+    // public function rules(): array
+    // {
+    //     return [
+    //         'nom' => ['required', 'string', 'max:150'],
+    //         'image_couverture' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+    //         'adresse' => ['nullable', 'string', 'max:255'],
+    //         'telephone' => ['nullable', 'string', 'max:30'],
+    //         'email' => ['required', 'email', 'max:150', 'unique:garages,email'],
+    //         'responsable' => ['nullable', 'string', 'max:150'],
+    //         'informations_complementaires' => ['nullable', 'string', 'max:5000'],
+    //     ];
+    // }
+
     public function rules(): array
     {
         return [
-            'nom' => ['required', 'string', 'max:150'],
-            'image_couverture' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
-            'adresse' => ['nullable', 'string', 'max:255'],
-            'telephone' => ['nullable', 'string', 'max:30'],
-            'email' => ['required', 'email', 'max:150', 'unique:garages,email'],
-            'responsable' => ['nullable', 'string', 'max:150'],
-            'informations_complementaires' => ['nullable', 'string', 'max:5000'],
+            'nom' => 'required|string|max:150',
+            'adresse' => 'nullable|string|max:255',
+            'telephone' => 'nullable|string|max:30',
+            'email' => 'required|string|email|max:150|unique:garages,email',
+            'responsable' => 'nullable|string|max:150',
+            'informations_complementaires' => 'nullable|string',
+            'image_couverture' => 'nullable|image|mimes:jpeg,png,webp|max:5120', // 5 Mo max
+            'plan_id' => 'required|exists:subscription_plans,id', // <-- LIGNE IMPORTANTE
         ];
     }
 

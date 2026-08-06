@@ -153,10 +153,18 @@ class User extends Authenticatable
         return $this->hasMany(GarageUser::class);
     }
 
-    public function garages(): BelongsToMany
+    // public function garages(): BelongsToMany
+    // {
+    //     return $this->belongsToMany(Garage::class, 'garage_users')
+    //         ->withPivot(['role', 'joined_at']);
+    // }
+ 
+    // Dans app/Models/User.php
+
+    public function garages()
     {
         return $this->belongsToMany(Garage::class, 'garage_users')
-            ->withPivot(['role', 'joined_at']);
+                    ->withPivot(['role', 'joined_at']);
     }
 
     public function possedeUnGarage(): bool

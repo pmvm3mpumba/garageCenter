@@ -33,6 +33,25 @@
     min-height:160px; display:flex; flex-direction:column; align-items:center; justify-content:center;
     text-align:center; cursor:pointer;
   }
+  
+  /* Style pour les cards de plans d'abonnement */
+  .plan-card {
+    cursor: pointer;
+    border: 2px solid #E7E5E0;
+    transition: all 0.2s ease;
+  }
+  .plan-card:hover {
+    border-color: var(--bs-primary);
+  }
+  .plan-card.selected {
+    border-color: var(--bs-primary);
+    background-color: #FBE7DA;
+    box-shadow: 0 0 0 .25rem rgba(194,65,12,.15);
+  }
+  .plan-radio {
+    position: absolute;
+    opacity: 0;
+  }
 </style>
 </head>
 <body class="bg-white">
@@ -51,7 +70,7 @@
       <div class="d-flex align-items-center gap-2 mb-4">
         <span class="step-dot active"></span>
         <span class="step-dot active"></span>
-        <span class="small text-muted ms-2">Étape 2 sur 2 — Votre garage</span>
+        <span class="small text-muted ms-2">Étape 2 sur 2 — Votre garage & Abonnement</span>
       </div>
 
       <div class="d-flex align-items-center gap-3 mb-2">
@@ -64,7 +83,7 @@
 
       <div class="alert alert-light border d-flex gap-2 my-4">
         <i class="bi bi-info-circle text-primary flex-shrink-0"></i>
-        <span class="small text-muted">Votre garage sera créé avec le statut <strong>« En attente »</strong> et activé par notre équipe après vérification. Vous serez automatiquement défini comme administrateur du garage.</span>
+        <span class="small text-muted">Votre garage sera créé avec le statut <strong>« En attente »</strong>. L'activation définitive se fera après paiement de l'abonnement choisi. Vous serez automatiquement défini comme administrateur du garage.</span>
       </div>
 
       @if ($errors->any())
@@ -79,6 +98,8 @@
 
       <form method="POST" action="{{ route('garage.create.store') }}" enctype="multipart/form-data" novalidate>
         @csrf
+        
+        <!-- INFOS DU GARAGE -->
         <div class="row g-3">
 
           <div class="col-12">
@@ -152,9 +173,41 @@
 
         </div>
 
+        <!-- CHOIX DE L'ABONNEMENT -->
+        <div class="mt-5">
+          <h2 class="h5 fw-bold mb-3">Choisissez votre formule d'abonnement</h2>
+          <p class="text-muted small mb-4">Le paiement sera effectué via votre portefeuille interne une fois le garage créé.</p>
+          
+          <div class="row g-3">
+            @foreach($plans as $plan)
+              <div class="col-md-4">
+                <label class="card plan-card h-100 p-3 @if(old('plan_id') == $plan->id) selected @endif" for="plan_{{ $plan->id }}">
+                  <div class="card-body d-flex flex-column text-center">
+                    <input type="radio" name="plan_id" id="plan_{{ $plan->id }}" value="{{ $plan->id }}" class="plan-radio" {{ old('plan_id') == $plan->id ? 'checked' : '' }}>
+                    <h3 class="h6 fw-bold mb-1">{{ $plan->nom }}</h3>
+                    <span class="badge bg-secondary-subtle text-secondary-emphasis mb-3 text-capitalize">{{ $plan->type_periode }}</span>
+                    <div class="fs-4 fw-bold text-primary mb-3">
+                      {{ number_format($plan->prix, 0, ',', ' ') }} BIF
+                    </div>
+                    <ul class="list-unstyled small text-muted text-start flex-grow-1">
+                      @if($plan->max_services)<li><i class="bi bi-check2 text-primary me-1"></i> {{ $plan->max_services }} services max</li>@endif
+                      @if($plan->max_pieces)<li><i class="bi bi-check2 text-primary me-1"></i> {{ $plan->max_pieces }} pièces en stock</li>@endif
+                      @if($plan->max_fournisseur)<li><i class="bi bi-check2 text-primary me-1"></i> {{ $plan->max_fournisseur }} fournisseurs</li>@endif
+                      @if(!$plan->max_services && !$plan->max_pieces && !$plan->max_fournisseur)
+                        <li><i class="bi bi-check2 text-primary me-1"></i> Illimité</li>
+                      @endif
+                    </ul>
+                  </div>
+                </label>
+              </div>
+            @endforeach
+          </div>
+          @error('plan_id') <div class="text-danger small mt-2">{{ $message }}</div> @enderror
+        </div>
+
         <div class="d-flex gap-2 mt-4">
           <a href="{{ route('garage.bienvenue') }}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i>Retour</a>
-          <button type="submit" class="btn btn-primary flex-grow-1">Enregistrer mon garage</button>
+          <button type="submit" class="btn btn-primary flex-grow-1"><i class="bi bi-check2-circle me-1"></i>Enregistrer et continuer</button>
         </div>
       </form>
 
@@ -164,10 +217,25 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
+  // Gestion de l'upload de l'image
   document.getElementById('cover-input').addEventListener('change', function(){
     if (this.files && this.files[0]) {
       document.getElementById('cover-filename').textContent = this.files[0].name;
     }
+  });
+
+  // Gestion visuelle de la sélection du plan (Cards radio)
+  const planCards = document.querySelectorAll('.plan-card');
+  planCards.forEach(card => {
+    card.addEventListener('click', function() {
+      // Retirer la classe 'selected' de toutes les cartes
+      planCards.forEach(c => c.classList.remove('selected'));
+      // Ajouter la classe 'selected' à la carte cliquée
+      this.classList.add('selected');
+      // Cocher le bouton radio caché
+      const radio = this.querySelector('.plan-radio');
+      radio.checked = true;
+    });
   });
 </script>
 </body>

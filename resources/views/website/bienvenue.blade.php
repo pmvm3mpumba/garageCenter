@@ -41,12 +41,12 @@
 
       <div class="row g-3">
         <div class="col-md-6">
-          <a href="{{ route('garage.index') }}#garages" class="text-decoration-none text-body">
+          <a href="{{ route('client.dashboard') }}#garages" class="text-decoration-none text-body">
             <div class="card h-100 choice-card border-2">
               <div class="card-body p-4">
                 <div class="svc-icon-lg bg-primary-subtle text-primary mb-3"><i class="bi bi-search"></i></div>
-                <h2 class="h6 mb-1">Trouver un garage</h2>
-                <p class="text-muted small mb-0">Parcourir l'annuaire et prendre rendez-vous comme client.</p>
+                <h2 class="h6 mb-1">Trouver un garage depuis mon espace</h2>
+                <p class="text-muted small mb-0">Parcourir l'annuaire edepuis votre espace et prendre rendez-vous comme client.</p>
               </div>
             </div>
           </a>

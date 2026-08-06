@@ -5,25 +5,22 @@ namespace App\Http\Controllers\WebSiteSpace;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\WebSiteSpace\StoreGarageRequest;
 use App\Models\Garage;
+use App\Models\SubscriptionPlan;
+use App\Models\Subscription;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
 class GarageController extends Controller
 {
-    /**
-     * Affiche le formulaire de création de garage.
-     * Protégé par le middleware auth (voir routes/web.php).
-     */
     public function create(): View
     {
-        return view('website.create_garage');
+        // On récupère les plans actifs pour les afficher dans le formulaire
+        $plans = SubscriptionPlan::where('actif', true)->get();
+
+        return view('website.create_garage', compact('plans'));
     }
 
-    /**
-     * Enregistre le garage, le lie à l'utilisateur connecté en tant qu'ADMIN,
-     * puis redirige vers l'écran "en attente d'activation".
-     */
     public function store(StoreGarageRequest $request): RedirectResponse
     {
         $data = $request->validated();
@@ -41,15 +38,23 @@ class GarageController extends Controller
             'joined_at' => now(),
         ]);
 
+        // --- NOUVEAUTÉ : Création de l'abonnement ---
+        $plan = SubscriptionPlan::findOrFail($data['plan_id']);
+        
+        Subscription::create([
+            'garage_id'  => $garage->id,
+            'plan_id'    => $plan->id,
+            'date_debut' => now()->toDateString(),
+            'date_fin'   => now()->addDays($plan->duree_jours)->toDateString(),
+            'statut'     => 'EN_ATTENTE', // En attente de paiement
+        ]);
+        // -------------------------------------------
+
         return redirect()->route('garage.create.success', $garage);
     }
 
-    /**
-     * Écran de confirmation affiché juste après la création du garage.
-     */
     public function success(Garage $garage): View
     {
-        // Seul un admin de CE garage peut voir cet écran.
         abort_unless(
             $garage->admins()->whereKey(Auth::id())->exists(),
             403

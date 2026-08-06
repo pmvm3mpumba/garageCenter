@@ -56,9 +56,14 @@
         </div>
       </div>
 
-      <div class="d-flex justify-content-center gap-2">
+      <!-- <div class="d-flex justify-content-center gap-2">
         <a href="/" class="btn btn-outline-secondary">Retour à l'accueil</a>
-        <a href="#" class="btn btn-primary">Accéder à mon espace garage</a>
+        <a href="admin" class="btn btn-primary">Accéder à mon espace garage</a>
+      </div> -->
+
+      <div class="d-flex justify-content-center gap-2">
+          <a href="{{ route('garage.index') }}" class="btn btn-outline-secondary">Retour à l'accueil</a>
+          <a href="{{ route('garage.login') }}" class="btn btn-primary">Accéder à mon espace garage</a>
       </div>
 
     </div>

@@ -193,13 +193,14 @@ class Garage extends Model
      * Les utilisateurs rattachés à ce garage (tous rôles confondus),
      * avec le rôle accessible via ->pivot->role.
      */
-    public function users(): BelongsToMany
+     
+ 
+    public function users()
     {
+        // On ne met surtout pas ->withTimestamps()
         return $this->belongsToMany(User::class, 'garage_users')
-            ->withPivot('role')
-            ->withTimestamps(false); // garage_users n'a que joined_at, pas updated_at
+                    ->withPivot(['role', 'joined_at']);
     }
-
     /**
      * Uniquement les admins du garage.
      */
