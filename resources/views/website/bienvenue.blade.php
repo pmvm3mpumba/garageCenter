@@ -41,7 +41,7 @@
 
       <div class="row g-3">
         <div class="col-md-6">
-          <a href="{{ route('client.dashboard') }}#garages" class="text-decoration-none text-body">
+          <a href="{{ route('garage.login') }}#garages" class="text-decoration-none text-body">
             <div class="card h-100 choice-card border-2">
               <div class="card-body p-4">
                 <div class="svc-icon-lg bg-primary-subtle text-primary mb-3"><i class="bi bi-search"></i></div>
