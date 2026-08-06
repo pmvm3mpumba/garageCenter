@@ -90,12 +90,9 @@
             <h2 class="h3 fw-bold mb-1">Se connecter</h2>
             <p class="text-muted mb-4">Accédez à votre compte GarageCenter.</p>
 
-            <div id="alert-error" class="alert alert-danger d-flex align-items-center gap-2 py-2 small">
-              <i class="bi bi-exclamation-circle"></i>
-              <span>Email ou mot de passe incorrect.</span>
-            </div>
+        
 
-            <form id="login-form" novalidate>
+            <!-- <form id="login-form" novalidate>
               <div class="row g-3">
                 <div class="col-12">
                   <label class="form-label small fw-medium">Adresse email</label>
@@ -139,7 +136,87 @@
               <p class="text-center text-muted small mt-2 mb-0">
                 Vous voulez inscrire votre garage ? <a href="/inscription?intent=garage" class="link-primary fw-medium text-decoration-none">Commencer ici</a>
               </p>
+            </form> -->
+            <form id="login-form" action="{{ route('garage.login') }}" method="POST">
+              @csrf
+
+              <!-- Affichage global des erreurs d'authentification -->
+              @if ($errors->any())
+                <div class="alert alert-danger d-flex align-items-center gap-2 py-2 small mb-3">
+                  <i class="bi bi-exclamation-circle flex-shrink-0"></i>
+                  <div>
+                    @foreach ($errors->all() as $error)
+                      <div>{{ $error }}</div>
+                    @endforeach
+                  </div>
+                </div>
+              @endif
+
+              <div class="row g-3">
+                <!-- EMAIL -->
+                <div class="col-12">
+                  <label for="email" class="form-label small fw-medium">Adresse email</label>
+                  <div class="input-group">
+                    <span class="input-group-text bg-white"><i class="bi bi-envelope"></i></span>
+                    <input 
+                      type="email" 
+                      id="email"
+                      name="email" 
+                      class="form-control @error('email') is-invalid @enderror" 
+                      placeholder="vous@exemple.com" 
+                      value="{{ old('email') }}"
+                      required 
+                      autofocus>
+                  </div>
+                </div>
+
+                <!-- MOT DE PASSE -->
+                <div class="col-12">
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <label for="password-input" class="form-label small fw-medium mb-0">Mot de passe</label>
+                    <a href="#" class="small link-primary text-decoration-none">Mot de passe oublié ?</a>
+                  </div>
+                  <div class="input-group">
+                    <span class="input-group-text bg-white"><i class="bi bi-lock"></i></span>
+                    <input 
+                      type="password" 
+                      id="password-input" 
+                      name="password"
+                      class="form-control @error('password') is-invalid @enderror" 
+                      placeholder="Votre mot de passe" 
+                      required>
+                    <button class="btn btn-outline-secondary" type="button" id="toggle-password" tabindex="-1">
+                      <i class="bi bi-eye"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- SE SOUVENIR DE MOI -->
+                <div class="col-12">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="remember" id="remember" {{ old('remember') ? 'checked' : '' }}>
+                    <label class="form-check-label small text-muted" for="remember">Se souvenir de moi</label>
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg w-100 mt-4">Se connecter</button>
+
+              <div class="d-flex align-items-center gap-3 my-4">
+                <hr class="flex-grow-1 my-0">
+                <span class="text-muted small">ou</span>
+                <hr class="flex-grow-1 my-0">
+              </div>
+
+              <p class="text-center text-muted small mb-0">
+                Pas encore de compte ? <a href="{{ route('garage.inscription') }}" class="link-primary fw-medium text-decoration-none">Créer un compte</a>
+              </p>
+              <p class="text-center text-muted small mt-2 mb-0">
+                Vous voulez inscrire votre garage ? <a href="{{ route('garage.inscription', ['intent' => 'garage']) }}" class="link-primary fw-medium text-decoration-none">Commencer ici</a>
+              </p>
             </form>
+
+
 
           </div>
         </div>
@@ -151,6 +228,8 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
+
+ 
   // Afficher/masquer le mot de passe
   document.getElementById('toggle-password').addEventListener('click', function(){
     var input = document.getElementById('password-input');
@@ -158,16 +237,7 @@
     var isHidden = input.type === 'password';
     input.type = isHidden ? 'text' : 'password';
     icon.className = isHidden ? 'bi bi-eye-slash' : 'bi bi-eye';
-  });
-
-  // Démo statique : simule la connexion puis respecte ?redirect= comme
-  // le ferait redirect()->intended() côté Laravel.
-  document.getElementById('login-form').addEventListener('submit', function(e){
-    e.preventDefault();
-    var params = new URLSearchParams(window.location.search);
-    var redirect = params.get('redirect') || 'index.html';
-    window.location.href = redirect;
-  });
+  }); 
 </script>
 </body>
 </html>

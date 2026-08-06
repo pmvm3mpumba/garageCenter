@@ -67,7 +67,7 @@ class AuthenticatedSessionController extends Controller
                 'active_garage_id' => null,
             ]);
 
-            return redirect()->intended(route('admin.dashboard'));
+            return redirect()->intended(route('super_admin.dashboard'));
         }
 
         // CAS 2 : Administrateur de Garage
@@ -79,9 +79,9 @@ class AuthenticatedSessionController extends Controller
             session([
                 'user_role' => 'GARAGE_ADMIN',
                 'active_garage_id' => $garageUser->garage_id,
-            ]);   
- 
-            return redirect()->intended(route('garage.dashboard'));
+            ]);
+
+            return redirect()->intended(route('admin.dashboard'));
         }
 
         // CAS 3 : Client standard

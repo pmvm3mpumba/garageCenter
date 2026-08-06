@@ -20,7 +20,7 @@ return new class extends Migration
             $table->integer('duree_garantie_mois')->nullable();
             $table->timestamps();
         });
-    }
+    } 
 
     public function down(): void
     {

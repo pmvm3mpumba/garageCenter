@@ -11,7 +11,7 @@ return new class extends Migration
         Schema::create('wallets', function (Blueprint $table) {
             $table->id();
             $table->enum('owner_type', ['USER', 'GARAGE', 'PLATFORM']);
-            $table->foreignId('owner_id')->constrained('users')->cascadeOnDelete();
+            $table->unsignedBigInteger('owner_id')->nullable();
             $table->string('code', 30)->nullable(); // ESCROW, REVENUE pour PLATFORM
             $table->decimal('balance', 15, 2)->default(0);
             $table->string('currency', 10)->default('USD');

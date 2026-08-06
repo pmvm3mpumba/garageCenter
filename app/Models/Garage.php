@@ -161,5 +161,5 @@ class Garage extends Model
 
         return 'https://images.unsplash.com/photo-1723099971299-3789db53604c?q=80&w=800&auto=format&fit=crop';
     }
- 
+
 }

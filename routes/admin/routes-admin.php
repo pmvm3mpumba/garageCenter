@@ -1,15 +1,9 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\AdminSpace\InvoiceController;
+use App\Http\Controllers\AdminSpace\DashboardController;
 
+Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
 
-Route::prefix('admin')->group(function () {
-
-    Route::get('/invoices', [InvoiceController::class, 'index'])
-        ->name('billing.invoices.index');
-
-    Route::get('/invoices/{id}', [InvoiceController::class, 'show'])
-        ->name('billing.invoices.show');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
 });
