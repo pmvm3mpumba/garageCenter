@@ -90,7 +90,7 @@ class AuthenticatedSessionController extends Controller
             'active_garage_id' => null,
         ]);
 
-        return redirect()->intended(route('client.commande'));
+        return redirect()->intended(route('client.dashboard'));
     }
 
     /**

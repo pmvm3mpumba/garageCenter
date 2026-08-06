@@ -13,7 +13,7 @@ class WorkflowSeeder extends Seeder
     {
         $garage = Garage::first();
 
-        // 1. Création de 6 Clients et de leurs Portefeuilles
+        // 1. Création de 6 Clients et de leurs Portefeuilles ---
         $clientsData = [
             ['nom' => 'Nkurunziza', 'prenom' => 'Jean', 'email' => 'jean.n@gmail.com', 'phone' => '+257 79 100 001', 'balance' => 850000.00],
             ['nom' => 'Iradukunda', 'prenom' => 'Marie', 'email' => 'marie.i@gmail.com', 'phone' => '+257 79 100 002', 'balance' => 1200000.00],

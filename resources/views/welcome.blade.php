@@ -126,10 +126,10 @@
         @endguest
 
         @auth
-          <a href="dashboard" class="d-flex align-items-center gap-2 text-decoration-none text-primary fw-bold">
+          <span href="dashboard" class="d-flex align-items-center gap-2 text-decoration-none text-primary fw-bold">
             <i class="bi bi-speedometer2"></i>
             <span class="small">Mon Espace ({{ auth()->user()->prenom }})</span>
-          </a>
+          </span>
         @endauth
       </div>
     </div>
