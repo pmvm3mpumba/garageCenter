@@ -13,4 +13,4 @@ class DatabaseSeeder extends Seeder
             WorkflowSeeder::class,
         ]);
     }
-}
+} 
