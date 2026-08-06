@@ -4,10 +4,13 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Wallet extends Model
 {
     use HasFactory;
+
+    protected $table = 'wallets';
 
     protected $fillable = [
         'owner_type',
@@ -22,15 +25,12 @@ class Wallet extends Model
         'balance' => 'decimal:2',
     ];
 
-    /**
-     * Permet d'obtenir le propriétaire du portefeuille (User ou Garage).
-     */
-    public function owner()
+    public function owner(): BelongsTo
     {
         return match ($this->owner_type) {
             'USER' => $this->belongsTo(User::class, 'owner_id'),
             'GARAGE' => $this->belongsTo(Garage::class, 'owner_id'),
-            default => null,
+            default => $this->belongsTo(User::class, 'owner_id'),
         };
     }
 }
