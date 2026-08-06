@@ -8,6 +8,18 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+ 
+
+// use Illuminate\Contracts\Auth\MustVerifyEmail; 
+
+/**
+ * NOTE ÉQUIPE : ce fichier est partagé par les 3 espaces (client / admin /
+ * super_admin) ainsi que par le module d'authentification. Il a été corrigé
+ * pour correspondre à la vraie table `users` (nom/prenom séparés,
+ * is_superuser, is_active) au lieu de l'ancien squelette Laravel par défaut.
+ * Merci de coordonner ici plutôt que de dupliquer des relations ailleurs.
+ */
+
 
 class User extends Authenticatable
 {
@@ -25,6 +37,8 @@ class User extends Authenticatable
         'email',
         'telephone',
         'password',
+        'is_superuser',
+        'is_active',
     ];
 
     /**
@@ -81,4 +95,121 @@ class User extends Authenticatable
     {
         return $this->garages()->wherePivot('role', 'ADMIN')->exists();
     }
+
+     /** @use HasFactory<UserFactory> */
+     use HasFactory, Notifiable;
+
+ 
+ 
+     public function getFullNameAttribute(): string
+     {
+         return trim("{$this->prenom} {$this->nom}");
+     }
+ 
+     // --- Relations transverses (utilisées par les 3 espaces) ---
+ 
+     public function garageUsers(): HasMany
+     {
+         return $this->hasMany(GarageUser::class);
+     }
+ 
+     /**
+      * Garages auxquels cet utilisateur est rattaché (tous rôles confondus).
+      */
+     public function garages()
+     {
+         return $this->belongsToMany(Garage::class, 'garage_users')
+             ->withPivot(['role', 'joined_at']);
+     }
+ 
+     public function wallet()
+     {
+         return $this->hasOne(Wallet::class, 'owner_id')->where('owner_type', 'USER');
+     }
+ 
+     public function notifications(): HasMany
+     {
+         return $this->hasMany(Notification::class);
+     }
+ 
+     // --- Relations spécifiques à l'espace Client ---
+ 
+     public function vehicles(): HasMany
+     {
+         return $this->hasMany(Vehicle::class);
+     }
+ 
+     public function rendezVous(): HasMany
+     {
+         return $this->hasMany(RendezVous::class);
+     }
+ 
+     public function devis(): HasMany
+     {
+         return $this->hasMany(Devis::class);
+     }
+ 
+     public function interventions(): HasMany
+     {
+         return $this->hasMany(Intervention::class);
+     }
+ 
+     public function factures(): HasMany
+     {
+         return $this->hasMany(Facture::class, 'client_id');
+     }
+ 
+     public function reclamationsGarantie(): HasMany
+     {
+         return $this->hasMany(ReclamationGarantie::class);
+     }
+     public function garageUsers()
+     {
+         return $this->hasMany(GarageUser::class);
+     }
+ 
+     public function wallet()
+     {
+         return $this->hasOne(Wallet::class, 'owner_id')->where('owner_type', 'USER');
+     }
+ 
+     public function notifications()
+     {
+         return $this->hasMany(Notification::class);
+     }
+ 
+     public function vehicles()
+     {
+         return $this->hasMany(Vehicle::class);
+     }
+ 
+     public function rendezVous()
+     {
+         return $this->hasMany(RendezVous::class);
+     }
+ 
+     public function devis()
+     {
+         return $this->hasMany(Devis::class);
+     }
+ 
+     public function interventions()
+     {
+         return $this->hasMany(Intervention::class);
+     }
+ 
+     public function factures()
+     {
+         return $this->hasMany(Facture::class, 'client_id');
+     }
+ 
+     public function reclamationsGarantie()
+     {
+         return $this->hasMany(ReclamationGarantie::class);
+     }
 }
+
+
+
+
+ 
