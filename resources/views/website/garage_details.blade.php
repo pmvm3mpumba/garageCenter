@@ -184,11 +184,11 @@
         @endguest
 
         @auth
-          <a href="{{ route('dashboard') }}" class="d-flex align-items-center gap-2 text-decoration-none text-primary fw-bold">
+          <span class="d-flex align-items-center gap-2 text-decoration-none text-primary fw-bold">
             <i class="bi bi-speedometer2"></i>
             <span class="small">Mon Espace ({{ auth()->user()->prenom }})</span>
-          </a>
-        @endauth
+          </span>
+        @endauth 
       </div>
     </div>
   </div>
@@ -270,9 +270,9 @@
             <a href="tel:{{ $garage->telephone }}" class="btn btn-outline-secondary"><i class="bi bi-telephone me-1"></i>Appeler</a>
           @endif
           <a href="#contact" class="btn btn-outline-secondary"><i class="bi bi-signpost-2 me-1"></i>Itinéraire</a>
-          
+
           @auth
-            <a href="{{ route('client.rdv.create', ['garage' => $garage->id]) }}" class="btn btn-primary"><i class="bi bi-calendar-check me-1"></i>Prendre rendez-vous</a>
+            <a href="{{ route('client.rendez-vous.create', ['garage' => $garage->id]) }}" class="btn btn-primary"><i class="bi bi-calendar-check me-1"></i>Prendre rendez-vous</a>
           @else
             <a href="{{ route('garage.login') }}" class="btn btn-primary"><i class="bi bi-calendar-check me-1"></i>Connectez-vous pour RDV</a>
           @endauth
@@ -331,7 +331,7 @@
         <div class="card border-0 bg-light h-100">
           <div class="card-body p-4">
             <h3 class="h6 text-uppercase text-muted mb-3">Informations pratiques</h3>
-            
+
             <!-- LISTE EN MODE BLOCK (SANS FLEXBOX) -->
             <ul class="list-unstyled mb-0">
               <li class="mb-3">
@@ -510,7 +510,7 @@
                 <a href="tel:{{ $garage->telephone }}" class="btn btn-outline-secondary"><i class="bi bi-telephone me-1"></i>Appeler</a>
               @endif
               @auth
-                <a href="{{ route('client.rdv.create', ['garage' => $garage->id]) }}" class="btn btn-primary"><i class="bi bi-calendar-check me-1"></i>Prendre rendez-vous</a>
+                <a href="{{ route('client.rendez-vous.create', ['garage' => $garage->id]) }}" class="btn btn-primary"><i class="bi bi-calendar-check me-1"></i>Prendre rendez-vous</a>
               @else
                 <a href="{{ route('garage.login') }}" class="btn btn-primary"><i class="bi bi-calendar-check me-1"></i>Connectez-vous pour RDV</a>
               @endauth

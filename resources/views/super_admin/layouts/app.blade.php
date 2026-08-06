@@ -64,7 +64,7 @@
 <body>
 <div class="d-flex">
     <nav class="sidebar p-3">
-        <div class="brand mb-3">🚗 GarageCenter</div>
+        <div class="brand mb-3">GarageCenter</div>
         <a href="{{ route('super_admin.dashboard') }}" class="{{ request()->routeIs('super_admin.dashboard') ? 'active' : '' }}">
             <i class="bi bi-speedometer2"></i> Dashboard
         </a>
