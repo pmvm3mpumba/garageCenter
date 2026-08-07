@@ -1,13 +1,16 @@
 @extends('layouts.admin.garage_admin_layout')
 
-@section('title', 'Planning des Rendez-vous')
+@section('title', 'Rendez-vous')
 
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
         <h1 class="h2 fw-bold mb-1">Rendez-vous</h1>
-        <p class="text-muted mb-0">Suivez les demandes de rendez-vous et le planning de l'atelier.</p>
+        <p class="text-muted mb-0">Gérez les demandes de rendez-vous clients.</p>
     </div>
+    <a href="{{ route('admin.rendez-vous.create') }}" class="btn btn-primary">
+        <i class="fe fe-plus-circle me-1"></i> Créer un rendez-vous
+    </a>
 </div>
 
 <div class="card border-0 shadow-sm">
@@ -56,7 +59,22 @@
                             @endif
                         </td>
                         <td class="text-end">
-                            <a href="{{ route('admin.rendez-vous.show', $rdv) }}" class="btn btn-sm btn-outline-primary">Gérer</a>
+                            @if($rdv->statut === 'EN_ATTENTE')
+                                <form action="{{ route('admin.rendez-vous.updateStatut', $rdv) }}" method="POST" class="d-inline">
+                                    @csrf
+                                    @method('PATCH')
+                                    <input type="hidden" name="statut" value="ACCEPTE">
+                                    <button type="submit" class="btn btn-sm btn-success" title="Accepter"><i class="fe fe-check"></i></button>
+                                </form>
+                                <form action="{{ route('admin.rendez-vous.updateStatut', $rdv) }}" method="POST" class="d-inline">
+                                    @csrf
+                                    @method('PATCH')
+                                    <input type="hidden" name="statut" value="REFUSE">
+                                    <button type="submit" class="btn btn-sm btn-danger" title="Refuser"><i class="fe fe-x"></i></button>
+                                </form>
+                            @else
+                                <button class="btn btn-sm btn-outline-secondary"><i class="fe fe-eye"></i></button>
+                            @endif
                         </td>
                     </tr>
                     @empty

@@ -26,4 +26,16 @@ class Subscription extends Model
     {
         return $this->belongsTo(SubscriptionPlan::class, 'plan_id');
     }
+
+    protected $casts = [
+        'date_debut' => 'date',
+        'date_fin' => 'date'
+    ];
+
+    public function invoices()
+    {
+        return $this->hasMany(SubscriptionInvoice::class);
+    }
+
+
 }

@@ -192,6 +192,12 @@ class User extends Authenticatable
         return $this->hasMany(Vehicle::class);
     }
 
+    public function vehicules(): HasMany
+    {
+        return $this->hasMany(Vehicle::class);
+    }
+
+
     public function rendezVous(): HasMany
     {
         return $this->hasMany(RendezVous::class);

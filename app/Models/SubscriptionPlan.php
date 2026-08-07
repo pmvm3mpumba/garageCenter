@@ -19,4 +19,10 @@ class SubscriptionPlan extends Model
         'max_pieces',
         'max_services',
     ];
+
+
+    protected $casts = [
+        'prix' => 'decimal:2',
+        'actif' => 'boolean'
+    ];
 }

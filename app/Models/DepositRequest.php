@@ -45,4 +45,13 @@ class DepositRequest extends Model
     {
         return $this->belongsTo(User::class, 'processed_by');
     }
+
+    protected $table = 'deposit_requests';
+ 
+    protected $casts = [
+        'amount' => 'decimal:2',
+        'processed_at' => 'datetime'
+    ];
+ 
 }
+ 

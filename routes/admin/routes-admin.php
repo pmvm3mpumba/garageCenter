@@ -16,6 +16,12 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\AdminSpace\FournisseurController;
 use App\Http\Controllers\AdminSpace\PieceController;
+use App\Http\Controllers\AdminSpace\WalletController;
+use App\Http\Controllers\AdminSpace\SubscriptionController;
+use App\Http\Controllers\AdminSpace\ClientController;
+use App\Http\Controllers\AdminSpace\VehiculeController;
+use App\Http\Controllers\AdminSpace\RendezVousController;
+use App\Http\Controllers\AdminSpace\InterventionController;
 
 /*
 |--------------------------------------------------------------------------
@@ -131,9 +137,15 @@ Route::middleware(['auth', EnsureGarageContext::class])
         Route::get('factures', $placeholder('Factures'))->name('factures.index');
 
         // ================= CLIENTS & VEHICULES =================
-        Route::get('clients', $placeholder('Clients'))->name('clients.index');
-        Route::get('vehicules', $placeholder('Véhicules'))->name('vehicules.index');
+        //Route::get('clients', $placeholder('Clients'))->name('clients.index');
+       // Route::get('vehicules', $placeholder('Véhicules'))->name('vehicules.index');
+        // ================= CLIENTS & VEHICULES =================
+        Route::get('clients', [ClientController::class, 'index'])->name('clients.index');
+        Route::get('clients/{client}', [ClientController::class, 'show'])->name('clients.show');
+        
+        Route::get('vehicules', [VehiculeController::class, 'index'])->name('vehicules.index');
 
+ 
         // ================= STOCK & FOURNISSEURS =================
         Route::get('pieces', $placeholder('Catalogue pièces'))->name('pieces.index');
         Route::get('pieces/creer', $placeholder('Ajouter une pièce'))->name('pieces.create');
@@ -173,5 +185,34 @@ Route::middleware(['auth', EnsureGarageContext::class])
         
         Route::get('fournisseurs', [FournisseurController::class, 'index'])->name('fournisseurs.index');
         Route::post('fournisseurs', [FournisseurController::class, 'store'])->name('fournisseurs.store');
+
+
+
+        // ================= PORTEFEUILLE =================
+        Route::get('wallet', [WalletController::class, 'index'])->name('wallet.index');
+        Route::get('wallet/deposit', [WalletController::class, 'createDeposit'])->name('wallet.deposit.create');
+        Route::post('wallet/deposit', [WalletController::class, 'storeDeposit'])->name('wallet.deposit.store');
+
+        // ================= ABONNEMENTS =================
+        Route::get('subscriptions', [SubscriptionController::class, 'index'])->name('subscriptions.index');
+        Route::post('subscriptions/{plan}/pay', [SubscriptionController::class, 'pay'])->name('subscriptions.pay');
+
+
+        // ================= RENDEZ-VOUS =================
+        Route::get('rendez-vous', [RendezVousController::class, 'index'])->name('rendez-vous.index');
+        Route::get('rendez-vous/creer', [RendezVousController::class, 'create'])->name('rendez-vous.create');
+        Route::post('rendez-vous', [RendezVousController::class, 'store'])->name('rendez-vous.store');
+        Route::patch('rendez-vous/{rendez_vous}/statut', [RendezVousController::class, 'updateStatut'])->name('rendez-vous.updateStatut');
+        Route::get('rendez-vous/{rendez_vous}', $placeholder('Détail rendez-vous'))->name('rendez-vous.show');
+
+
+        // ================= INTERVENTIONS =================
+        Route::get('interventions', [InterventionController::class, 'index'])->name('interventions.index');
+        Route::get('interventions/directe/creer', [InterventionController::class, 'createDirecte'])->name('interventions.create-directe');
+        Route::post('interventions/directe/store', [InterventionController::class, 'storeDirecte'])->name('interventions.store-directe');
+
+        // Les autres restent en placeholder pour l'instant
+        Route::get('interventions/terminees', $placeholder('Interventions terminées'))->name('interventions.terminees');
+        Route::get('interventions/{intervention}', $placeholder('Fiche intervention'))->name('interventions.show');
 
     });

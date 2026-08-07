@@ -38,4 +38,16 @@ class Transaction extends Model
     {
         return $this->belongsTo(User::class, 'created_by');
     }
+
+       protected $table = 'transactions';
+
+
+    protected $casts = [
+        'amount' => 'decimal:2',
+        'balance_before' => 'decimal:2',
+        'balance_after' => 'decimal:2',
+    ];
+
+
 }
+

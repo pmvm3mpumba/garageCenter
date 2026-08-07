@@ -221,6 +221,12 @@
             <i class="nav-icon fe fe-credit-card me-2"></i> Portefeuille (Wallet)
           </a>
         </li>
+         <li class="nav-item">
+          <a class="nav-link" href="{{ route('admin.subscriptions.index') }}">
+            <i class="nav-icon fe fe-award me-2"></i> Abonnement
+          </a>
+        </li>
+       
 
         <!-- EQUIPE -->
         <li class="nav-item">

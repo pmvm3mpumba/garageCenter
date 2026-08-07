@@ -46,4 +46,9 @@ class Vehicle extends Model
     {
         return "{$this->marque} {$this->modele} ({$this->plaque_immatriculation})";
     }
+
+    public function client()
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
 }
