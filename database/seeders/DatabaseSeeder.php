@@ -14,3 +14,5 @@ class DatabaseSeeder extends Seeder
         ]);
     }
 } 
+
+// admin.gihosha@garage.bi

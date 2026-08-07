@@ -86,4 +86,12 @@ class Intervention extends Model
     {
         return $this->hasOne(Facture::class);
     }
+
+        // L'utilisateur (mécanicien) assigné à l'intervention
+    public function mecanicien()
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
+
 }

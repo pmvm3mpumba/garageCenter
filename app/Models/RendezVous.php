@@ -64,4 +64,10 @@ class RendezVous extends Model
     {
         return $this->statut === 'EN_ATTENTE';
     }
+
+    // Dans app/Models/RendezVous.php
+    public function diagnostic()
+    {
+        return $this->hasOne(Diagnostic::class);
+    }
 }

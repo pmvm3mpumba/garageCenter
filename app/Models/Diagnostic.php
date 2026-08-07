@@ -31,8 +31,11 @@ class Diagnostic extends Model
         return $this->belongsTo(RendezVous::class, 'rendez_vous_id');
     }
 
-    public function devis(): HasMany
-    {
-        return $this->hasMany(Devis::class);
-    }
+    // public function devis(): HasMany
+    // {
+    //     return $this->hasMany(Devis::class);
+    // }
+ 
+    public function vehicule() { return $this->belongsTo(Vehicle::class); }
+    public function devis() { return $this->hasOne(Devis::class); }
 }

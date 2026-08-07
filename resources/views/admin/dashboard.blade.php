@@ -126,19 +126,19 @@
           <tbody>
             @forelse($rdvAujourdhui as $rdv)
               <tr>
-                <td class="fw-bold">{{ \Carbon\Carbon::parse($rdv->heure_rdv)->format('H:i') }}</td>
+                <td class="fw-bold">{{ \Carbon\Carbon::parse($rdv->date_souhaitee)->format('H:i') }}</td>
                 <td>
                   <div class="fw-semibold">{{ $rdv->client->nom ?? 'Client' }}</div>
                   <small class="text-muted">{{ $rdv->client->telephone ?? '' }}</small>
                 </td>
                 <td>
-                  <span class="badge bg-light text-dark border">{{ $rdv->vehicule->immatriculation ?? '—' }}</span>
+                  <span class="badge bg-light text-dark border">{{ $rdv->vehicule->plaque_immatriculation ?? '—' }}</span>
                   <small class="d-block text-muted">{{ $rdv->vehicule->marque ?? '' }} {{ $rdv->vehicule->modele ?? '' }}</small>
                 </td>
                 <td>{{ $rdv->service->nom ?? 'Diagnostic / Entretien' }}</td>
                 <td>
-                  @if($rdv->statut === 'CONFIRME')
-                    <span class="badge bg-success-subtle text-success-emphasis">Confirmé</span>
+                  @if($rdv->statut === 'ACCEPTE')
+                    <span class="badge bg-success-subtle text-success-emphasis">Accepté</span>
                   @elseif($rdv->statut === 'EN_ATTENTE')
                     <span class="badge bg-warning-subtle text-warning-emphasis">En attente</span>
                   @else
@@ -184,7 +184,7 @@
                 <td class="fw-bold">#INT-{{ str_pad($intervention->id, 5, '0', STR_PAD_LEFT) }}</td>
                 <td>
                   <div class="fw-semibold">{{ $intervention->vehicule->marque ?? '' }} {{ $intervention->vehicule->modele ?? '' }}</div>
-                  <small class="text-muted">{{ $intervention->vehicule->immatriculation ?? '' }}</small>
+                  <small class="text-muted">{{ $intervention->vehicule->plaque_immatriculation ?? '' }}</small>
                 </td>
                 <td>{{ $intervention->mecanicien->nom ?? 'Non assigné' }}</td>
                 <td>
@@ -243,7 +243,7 @@
             </div>
             <div class="text-end">
               <span class="badge bg-danger mb-1">Reste : {{ $piece->quantite_stock }}</span>
-              <small class="d-block text-muted">Prix : {{ number_format($piece->prix_vente, 0, ',', ' ') }} BIF</small>
+              <small class="d-block text-muted">Prix : {{ number_format($piece->prix_unitaire, 0, ',', ' ') }} BIF</small>
             </div>
           </li>
         @empty
